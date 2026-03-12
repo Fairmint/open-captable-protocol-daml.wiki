@@ -1,0 +1,28 @@
+# Architecture Decision Records
+
+This page indexes all Architecture Decision Records (ADRs) for the open-captable-protocol-daml repository.
+
+## ADR Index
+
+| # | Title | Status | Date |
+|---|-------|--------|------|
+| [ADR-001](https://github.com/fairmint/canton/blob/main/docs/developer/adr/001-ocf-captable-on-canton.md) | OCF Cap Table on Canton | Implemented | — |
+| [[ADR-002-Stateful-Issuer]] | Stateful Cap Table with OCF Object References | Implemented | 2026-01-08 |
+| [[ADR-003-Featured-App-Markers]] | Value-Based Coupon Minting for OCP Transactions | Implemented | 2026-01-13 |
+| [[ADR-004-CouponMinter]] | CouponMinter Contract | Implemented | 2026-01-13 |
+| [[ADR-005-Canton-Payments]] | CantonPayments - Payment Streams and Airdrops | Implemented | 2026-02-03 |
+| [[ADR-006-Reports]] | OpenCapTableReports Package | Implemented | 2026-02-03 |
+| [[ADR-007-Proof-of-Ownership]] | Proof of Ownership Contract | Proposed | 2026-02-03 |
+
+## Status Values
+
+| Status | Meaning |
+|--------|---------|
+| **Proposed** | Design under discussion, not yet approved |
+| **Implemented** | Design approved AND supporting code/contracts are implemented |
+
+## Adding a New ADR
+
+1. Create the ADR file in `docs/adr/` with the next sequential number: `NNN-short-title.md`
+2. Add it to this index
+3. Reference it from any related task files or release notes
