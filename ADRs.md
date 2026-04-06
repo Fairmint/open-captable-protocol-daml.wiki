@@ -12,7 +12,7 @@ This page indexes all Architecture Decision Records (ADRs) for the open-captable
 | [[ADR-004-CouponMinter]] | CouponMinter Contract | Implemented | 2026-01-13 |
 | [[ADR-005-Canton-Payments]] | CantonPayments - Payment Streams and Airdrops | Implemented | 2026-02-03 |
 | [[ADR-006-Reports]] | OpenCapTableReports Package | Implemented | 2026-02-03 |
-| [[ADR-007-Proof-of-Ownership]] | Proof of Ownership Contract | Proposed | 2026-02-03 |
+| [[ADR-007-Proof-of-Ownership]] | Proof of Ownership Contract | Implemented | 2026-02-03 |
 
 ## Status Values
 

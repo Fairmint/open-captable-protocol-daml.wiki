@@ -20,7 +20,7 @@ npm run upgrade-package -- --package Subscriptions --type minor
 
 ### Major Upgrade
 
-- ✅ Folder renamed (e.g., `CantonPayments/` → `CantonPayments/`)
+- ✅ Folder renamed (e.g., `OpenCapTable-v33/` → `OpenCapTable-v34/`)
 - ✅ Package name updated in `daml.yaml`
 - ✅ Version reset to `0.0.1` in `daml.yaml`
 - ✅ All file references updated across the repository
@@ -36,7 +36,7 @@ npm run upgrade-package -- --package Subscriptions --type minor
 Current packages that can be upgraded:
 
 - `Subscriptions` (currently at `CantonPayments`)
-- `OpenCapTable` (currently at `OpenCapTable-v32`)
+- `OpenCapTable` (currently at `OpenCapTable-v34`)
 - `OpenCapTableReports` (currently at `OpenCapTableReports-v01`)
 - `OpenCapTableProofOfOwnership` (currently at `OpenCapTableProofOfOwnership-v01`)
 - `Shared` (no version suffix)
@@ -59,10 +59,7 @@ Current packages that can be upgraded:
 3. **Build and test:**
 
    ```bash
-   cd <package-folder>
-   daml build
-   cd ..
-   npm test
+   npm run build && npm run test
    ```
 
 4. **Commit the changes:**

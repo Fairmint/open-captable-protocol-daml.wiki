@@ -49,7 +49,7 @@ export PATH="$HOME/.dpm/bin:$PATH"
 
 | Directory                           | Purpose                                     |
 | ----------------------------------- | ------------------------------------------- |
-| `OpenCapTable-v32/`                 | Core OCF contracts (current)                |
+| `OpenCapTable-v34/`                 | Core OCF contracts (current)                |
 | `OpenCapTableReports-v01/`          | Reports                                     |
 | `OpenCapTableProofOfOwnership-v01/` | Proof of ownership                          |
 | `Shared/`                           | Shared helpers/types                        |
@@ -89,7 +89,7 @@ Skip "Accepted" as an intermediate state—go directly from "Proposed" to "Imple
 
 ## DAML Coding Standards
 
-Write tight, concise, easy-to-read DAML code. **Fail fast** on invalid inputs. Code should be self-documenting—only add comments when they provide value beyond what the code itself conveys.
+Write tight, concise, easy-to-read DAML code. **Fail fast** on invalid inputs. Code should be self-documenting—prefer comments that explain intent, schema links, or non-obvious constraints.
 
 ### Style
 
@@ -115,25 +115,42 @@ Write tight, concise, easy-to-read DAML code. **Fail fast** on invalid inputs. C
 
 ### File Structure
 
-1. Module header comment (OCF schema link)
-2. Imports
-3. `template` block
-4. Main object `data` record
-5. Subtype/helper `data` definitions
-6. Validators immediately after types
+1. One-line file summary (first line of the file, before `module`)
+2. `module ... where`
+3. Imports
+4. `template` block
+5. Main object `data` record (with OCF object block + schema URL on the type)
+6. Subtype/helper `data` definitions
+7. Validators immediately after types
 
-### Module Header
+Skip the one-line summary in test-only modules if it adds no signal.
 
-Every template file must have a header comment after the module declaration linking to the OCF schema:
+### Module summary and OCF link
+
+Non-test modules start with a one-line file summary (before `module`), then `module ... where`, then the OCF object title and raw schema URL **before** imports, then the `template` and `data` definitions:
 
 ```daml
-module Fairmint.OpenCapTable.ConvertibleCancellation where
+-- OCF convertible cancellation transaction template and data; referenced from the generated CapTable with other OCF records, and used by tests, NFT integrations, and ownership proofs.
+module Fairmint.OpenCapTable.OCF.ConvertibleCancellation where
 
 -- Object - Convertible Cancellation Transaction
 -- Object describing a cancellation of a convertible security
--- OCF: https://raw.githubusercontent.com/.../ConvertibleCancellation.schema.json
+-- OCF: https://raw.githubusercontent.com/Open-Cap-Table-Coalition/Open-Cap-Format-OCF/main/schema/objects/transactions/cancellation/ConvertibleCancellation.schema.json
 
+import Fairmint.OpenCapTable.Types.Core (Context)
 import ...
+
+template ConvertibleCancellation
+  with
+    context: Context
+    cancellation_data: ConvertibleCancellationOcfData
+  where
+    signatory context.issuer, context.system_operator
+    ensure validateConvertibleCancellationOcfData cancellation_data
+
+data ConvertibleCancellationOcfData = ConvertibleCancellationOcfData
+  with
+    ...
 ```
 
 ### Choice Ordering
@@ -240,14 +257,14 @@ choice CreateFoo : ContractId CapTable
 
 ```bash
 # Check if type already exists
-grep -r "data OcfYourType" OpenCapTable-v32/daml/
+grep -r "data OcfYourType" OpenCapTable-v34/daml/
 ```
 
 ## Package Upgrades & Releases
 
 ### Major vs Minor Upgrades
 
-- **Major upgrade** (breaking change): Creates new package directory (e.g., `OpenCapTable-v31` → `OpenCapTable-v32`)
+- **Major upgrade** (breaking change): Creates new package directory (e.g., `OpenCapTable-v33` → `OpenCapTable-v34`)
 - **Minor upgrade** (non-breaking): Increments patch version (e.g., `0.0.1` → `0.0.2`)
 
 > **AI agents:** Never perform a major version upgrade without explicit instructions from the user.
@@ -260,7 +277,7 @@ npm run upgrade-package -- --package OpenCapTable --type major
 
 This will:
 
-1. Rename folder (e.g., `OpenCapTable-v31/` → `OpenCapTable-v32/`)
+1. Rename folder (e.g., `OpenCapTable-v33/` → `OpenCapTable-v34/`)
 2. Update `daml.yaml` (name and version reset to `0.0.1`)
 3. Search/replace all references across the repo
 
@@ -287,7 +304,7 @@ DAR files uploaded to mainnet are backed up in `dars/` to preserve the exact byt
 
 ```bash
 # After successful mainnet upload, backup the DAR:
-npm run backup-dar -- --package OpenCapTable-v32 --version 0.0.1 --network mainnet
+npm run backup-dar -- --package OpenCapTable-v34 --version 0.0.1 --network mainnet
 
 # Verify all backed-up DARs (also runs in CI):
 npm run verify-dars
@@ -342,7 +359,7 @@ When adding or modifying contract creation scripts (e.g., `create-*-factory.ts`)
 | [[ADR-004-CouponMinter]] | CouponMinter Contract | Implemented |
 | [[ADR-005-Canton-Payments]] | CantonPayments - Payment Streams and Airdrops | Implemented |
 | [[ADR-006-Reports]] | OpenCapTableReports Package | Implemented |
-| [[ADR-007-Proof-of-Ownership]] | Proof of Ownership Contract | Proposed |
+| [[ADR-007-Proof-of-Ownership]] | Proof of Ownership Contract | Implemented |
 
 See [[ADRs]] for the full ADR index.
 

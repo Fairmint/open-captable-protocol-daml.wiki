@@ -4,7 +4,7 @@ This module contains the Open Cap Table Protocol (OpenCapTable) DAML implementat
 
 For shared coding guidelines that apply to all OCP DAML packages, see the [[Home]] wiki page.
 
-**Current version**: `OpenCapTable-v32`
+**Current version**: `OpenCapTable-v34`
 
 ## Contract Architecture
 
@@ -31,9 +31,7 @@ See [[Contract-Diagram]] for visual documentation of the contract hierarchy and 
 - **Deprecated fields**: Exclude deprecated schema fields from DAML. The SDK is responsible for mapping deprecated inputs to the latest standard.
 - **Signatories**: All OCP objects must use both the issuer and system operator as signatories.
 - **Required numbers may be zero**: A required numeric field may validly be `0` unless the schema specifies otherwise.
-- **Code comments**: The DAML code should be well commented, directly linking to the schema for each object or type.
-  - Use the JSON Schema `$id` raw GitHub URL for links
-  - Example: `-- OCF: https://raw.githubusercontent.com/Open-Cap-Table-Coalition/Open-Cap-Format-OCF/main/schema/enums/ConversionTriggerType.schema.json`
+- **Code comments**: Each non-test file starts with a one-line summary; the OCF object block (title, description, raw `$id` URL) sits immediately after `module ... where`, before imports. Field-level comments follow [[Home]] (DAML coding standards).
 
 ## Package-Specific Notes
 
@@ -68,10 +66,7 @@ data Example = Example
 
 ## Declaration Order Within Template Files
 
-Inside each DAML file, place declarations in this order:
-1. `template ... where` block first
-2. The main object `data` record used by the template
-3. Subtype/helper `data` definitions specific to the template
+After imports, use: `template` block first, then the main OCF `data` record for that template, then subtype/helper `data` and validators. See [[Home]] for the full header/import layout.
 
 ## Field-Level Comments
 

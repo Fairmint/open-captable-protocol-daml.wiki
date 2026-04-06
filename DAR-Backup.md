@@ -14,9 +14,9 @@ This directory preserves versioned DAR (DAML Archive) files that have been uploa
 dars/
 ├── README.md                          # This file
 ├── dars.lock                          # Hash manifest for CI verification
-├── OpenCapTable-v32/
+├── OpenCapTable-v34/
 │   └── 0.0.1/
-│       └── OpenCapTable-v32.dar       # Backed-up DAR file
+│       └── OpenCapTable-v34.dar       # Example: current core package backup path
 ├── OpenCapTableReports-v01/
 │   └── 0.0.2/
 │       └── OpenCapTableReports-v01.dar
@@ -32,7 +32,7 @@ dars/
 Back up the DAR file after uploading to mainnet:
 
 ```bash
-npm run backup-dar -- --package OpenCapTable-v32 --version 0.0.1
+npm run backup-dar -- --package OpenCapTable-v34 --version 0.0.1
 ```
 
 This will:
@@ -64,7 +64,7 @@ The `dars.lock` file contains SHA256 hashes and metadata for all backed-up DARs:
 {
   "version": 1,
   "packages": {
-    "OpenCapTable-v32/0.0.1/OpenCapTable-v32.dar": {
+    "OpenCapTable-v34/0.0.1/OpenCapTable-v34.dar": {
       "sha256": "abc123...",
       "size": 12345,
       "sdkVersion": "3.3.0-snapshot.20250603.0",
