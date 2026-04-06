@@ -23,6 +23,6 @@ This page indexes all Architecture Decision Records (ADRs) for the open-captable
 
 ## Adding a New ADR
 
-1. Create the ADR file in `docs/adr/` with the next sequential number: `NNN-short-title.md`
-2. Add it to this index
-3. Reference it from any related task files or release notes
+1. Add a wiki page `ADR-NNN-Short-Title.md` (GitHub wiki naming)
+2. Link it from this index and from [[Home]] if it is repository-scoped
+3. Reference it from release notes or Linear tasks when relevant
