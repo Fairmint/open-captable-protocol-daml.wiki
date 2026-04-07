@@ -12,7 +12,8 @@ if [ -d wiki/.git ]; then git -C wiki pull; else git clone https://github.com/fa
 
 ```bash
 npm run build && npm run test    # Verify changes before commit (build runs NFT core invariant check)
-npm run codegen                  # Generate JS bindings after DAML changes
+npm run codegen                  # Generate JS bindings after DAML changes (merges packages into lib/)
+npm run verify-package           # After codegen: import resolution + Node load of merged lib (same as CI)
 
 # Deployment (after build/test pass)
 npm run upload-dar -- --package ocp --network devnet
@@ -82,6 +83,8 @@ Before submitting a PR, verify by running:
 npm run build    # All packages must build
 npm run test     # All tests must pass
 ```
+
+After DAML or codegen pipeline changes, run `npm run codegen` then `npm run verify-package` so the merged `lib/` tree matches what CI publishes.
 
 ### ADR Status Values
 
@@ -293,7 +296,7 @@ See [[Upgrade-Guide]] for full documentation.
 1. **Upgrade package**: `npm run upgrade-package -- --package <name> --type <major|minor>`
 2. **Make code changes**: Edit DAML files as needed
 3. **Build & test**: `npm run build && npm run test`
-4. **Create release doc**: `docs/releases/YYYY.MM.DD-<package>-<description>.md`
+4. **Document the release** on the wiki [[Releases]] page (see naming convention there)
 5. **Deploy**:
    ```bash
    npm run upload-dar -- --package ocp --network devnet
@@ -321,12 +324,15 @@ See [[DAR-Backup]] for full documentation.
 
 The package `@fairmint/open-captable-protocol-daml-js` is automatically published to NPM when changes are merged to `main`.
 
+The published tarball includes one **merged `lib/`** directory (OCP, reports, CantonPayments, NFT packages, and bundled Splice/DA paths codegen needs). Subpath imports use `package.json` `exports` (e.g. `@fairmint/open-captable-protocol-daml-js/lib/...`).
+
 ### How It Works
 
 1. **Create a PR** with your changes
 2. **Get it reviewed** and approved
 3. **Merge to main** - CI automatically:
    - Builds DAML packages and generates TypeScript bindings
+   - Runs `npm run verify-package` (static import checks plus a Node load of `lib/index.js` for the merged bundle)
    - Increments the patch version in `package.json`
    - Generates a changelog from commits since last release
    - Publishes to NPM

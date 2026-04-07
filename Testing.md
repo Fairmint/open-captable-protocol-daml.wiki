@@ -1,8 +1,8 @@
 # Open Cap Table Protocol Test Suite
 
-This directory contains tests for all packages in the Open Cap Table Protocol implementation.
+DAML Script tests live in `Test/` at the repo root. Run them with `npm run test` from the repository root (not from `Test/` alone).
 
-Run with `npm run test` from the parent directory.
+CI also runs `npm run verify-package` after codegen: TypeScript import checks and a Node runtime smoke load of the merged publishable `lib/`.
 
 ## Test Requirements
 
