@@ -17,4 +17,4 @@ Run with `npm run test` from the parent directory.
 npm run test
 ```
 
-Tests are organized by package and live in the `Test/` directory. They use DAML Script for end-to-end testing of contract interactions.
+Tests are organized by package and live in the `Test/` directory. They use DAML Script for end-to-end testing of contract interactions (including NFT registry flows where covered by `Test/daml/`).

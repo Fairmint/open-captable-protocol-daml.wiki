@@ -11,7 +11,7 @@ if [ -d wiki/.git ]; then git -C wiki pull; else git clone https://github.com/fa
 ## Quick Commands
 
 ```bash
-npm run build && npm run test    # Verify changes before commit
+npm run build && npm run test    # Verify changes before commit (build runs NFT core invariant check)
 npm run codegen                  # Generate JS bindings after DAML changes
 
 # Deployment (after build/test pass)
@@ -52,10 +52,14 @@ export PATH="$HOME/.dpm/bin:$PATH"
 | `OpenCapTable-v34/`                 | Core OCF contracts (current)                |
 | `OpenCapTableReports-v01/`          | Reports                                     |
 | `OpenCapTableProofOfOwnership-v01/` | Proof of ownership                          |
+| `NftApi-v01/`                       | `Nft` interface + shared NFT types          |
+| `NftReference-v01/`                 | Reference registry / asset / metadata impl  |
+| `OpenCapTableNftIface-v01/`         | OCP-facing NFT interface (JS codegen)       |
+| `OpenCapTableNft-v01/`              | OCP NFT implementation (depends on iface)   |
 | `Shared/`                           | Shared helpers/types                        |
 | `CantonPayments/`                   | Payment streams                             |
 | `CouponMinter/`                     | Coupon minting contracts                    |
-| `Test/`                             | DAML Script tests                           |
+| `Test/`                             | DAML Script tests (depends on packages above) |
 | `scripts/`                          | TypeScript deployment scripts               |
 | `dars/`                             | Backed-up DAR files for mainnet deployments |
 
@@ -65,7 +69,8 @@ All OCF object types are implemented. See
 [ADR-001](https://github.com/fairmint/canton/blob/main/docs/developer/adr/001-ocf-captable-on-canton.md)
 for architecture and excluded/deprecated types.
 
-**Tasks:** Tracked in [Linear](https://linear.app/fairmint) under the **Eng** team. See
+**Tasks:** Tracked in [Linear](https://linear.app/fairmint) under the **Eng** team (including NFT
+and OCP contract work). See
 [canton/AGENTS.md](https://github.com/fairmint/canton/blob/main/AGENTS.md#linear-integration) for
 Linear workflow.
 

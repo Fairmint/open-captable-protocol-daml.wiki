@@ -6,6 +6,8 @@ For shared coding guidelines that apply to all OCP DAML packages, see the [[Home
 
 **Current version**: `OpenCapTable-v34`
 
+Companion NFT packages (`NftApi-v01`, `NftReference-v01`, `OpenCapTableNftIface-v01`, `OpenCapTableNft-v01`) live alongside the cap table; see [[Contract-Diagram]] for how they relate to the core factory chain.
+
 ## Contract Architecture
 
 See [[Contract-Diagram]] for visual documentation of the contract hierarchy and relationships.
