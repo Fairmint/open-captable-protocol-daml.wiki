@@ -53,10 +53,8 @@ export PATH="$HOME/.dpm/bin:$PATH"
 | `OpenCapTable-v34/`                 | Core OCF contracts (current)                |
 | `OpenCapTableReports-v01/`          | Reports                                     |
 | `OpenCapTableProofOfOwnership-v01/` | Proof of ownership                          |
-| `NftApi-v01/`                       | `Nft` interface + shared NFT types          |
-| `NftReference-v01/`                 | Reference registry / asset / metadata impl  |
-| `OpenCapTableNftIface-v01/`         | OCP-facing NFT interface (JS codegen)       |
-| `OpenCapTableNft-v01/`              | OCP NFT implementation (depends on iface)   |
+| `NftApi-v01/`                       | `Nft` interface + shared NFT types (`Nft.Api.V1`) |
+| `NftReference-v01/`                 | Reference impl: registry, assets, metadata (`Nft.Reference.V1`) |
 | `Shared/`                           | Shared helpers/types                        |
 | `CantonPayments/`                   | Payment streams                             |
 | `CouponMinter/`                     | Coupon minting contracts                    |
@@ -324,7 +322,7 @@ See [[DAR-Backup]] for full documentation.
 
 The package `@fairmint/open-captable-protocol-daml-js` is automatically published to NPM when changes are merged to `main`.
 
-The published tarball includes one **merged `lib/`** directory (OCP, reports, CantonPayments, NFT packages, and bundled Splice/DA paths codegen needs). Subpath imports use `package.json` `exports` (e.g. `@fairmint/open-captable-protocol-daml-js/lib/...`).
+The published tarball includes one **merged `lib/`** directory (OCP, reports, CantonPayments, NFT packages, and bundled Splice/DA paths codegen needs). The root export exposes `Nft.Api.V1` and `Nft.Reference.V1` alongside OCP modules. Subpath imports use `package.json` `exports` (e.g. `@fairmint/open-captable-protocol-daml-js/lib/...`).
 
 ### How It Works
 

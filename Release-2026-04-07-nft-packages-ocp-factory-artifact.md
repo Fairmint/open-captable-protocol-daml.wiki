@@ -2,26 +2,25 @@
 
 **Date**: 2026-04-07  
 **PR**: [#200](https://github.com/Fairmint/open-captable-protocol-daml/pull/200)  
+**Follow-up**: [#203](https://github.com/Fairmint/open-captable-protocol-daml/pull/203) — NFT DAML consolidated under `NftApi-v01` / `NftReference-v01` (superseded `OpenCapTableNftIface-v01` / `OpenCapTableNft-v01` source removed; old DARs may remain under `dars/` for verification).  
 **Networks**: devnet, mainnet (OCP factory contract IDs in `generated/ocp-factory-contract-id.json`)
 
 ## Summary
 
-Adds first-party NFT API and reference packages, splits OCP NFT interface into `OpenCapTableNftIface-v01` (implementation remains `OpenCapTableNft-v01`), refreshes committed DAR backups and `dars.lock`, and updates deployment/tooling (including `create-ocp-factory.ts` and CI).
+Adds first-party NFT API and reference packages (`NftApi-v01`, `NftReference-v01`), refreshes committed DAR backups and `dars.lock`, and updates deployment/tooling (including `create-ocp-factory.ts` and CI). Earlier experimental OCP-scoped NFT iface/impl packages were dropped in favor of this layout (see PR #203).
 
 ## Packages touched (high level)
 
 | Area | Notes |
 |------|--------|
-| `NftApi-v01` | `Nft` interface + `Types` |
-| `NftReference-v01` | Registry, asset, metadata, receive authorization |
-| `OpenCapTableNftIface-v01` | Interface package for OCP NFT; codegen merged with core |
-| `OpenCapTableNft-v01` | Implements iface; depends on iface DAR |
+| `NftApi-v01` | `Nft.Api.V1` — interface + types |
+| `NftReference-v01` | `Nft.Reference.V1` — registry, asset, metadata, receive authorization |
 | Core / deps | Patch bumps (e.g. `Shared`, `CantonPayments`, `OpenCapTable-v34`, proof-of-ownership) per `dars.lock` |
 
 ## Operational notes
 
 - `npm run build` runs `check:nft-core-invariants` before codegen/build.
-- `npm run codegen` includes NFT packages and `merge-nft-iface-codegen.ts` before bundling.
+- `npm run codegen` runs JS codegen for `NftApi-v01` and `NftReference-v01`, then `merge-nft-iface-codegen.ts` (copies API bindings into reference output) before bundling.
 
 ## Pre-merge checklist (repo)
 

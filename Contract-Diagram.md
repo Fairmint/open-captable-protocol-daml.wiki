@@ -71,15 +71,16 @@ scripts/codegen/
 
 ## NFT packages (separate from CapTable factory chain)
 
-CapTable / OcpFactory flow above is unchanged. NFT work uses separate packages:
+CapTable / OcpFactory flow above is unchanged. NFT contracts live in two DAML packages:
 
 | Package | Role |
 |---------|------|
-| `NftApi-v01` | Canonical `Nft` interface and types |
-| `NftReference-v01` | Reference implementation (registry, assets, metadata) |
-| `OpenCapTableNftIface-v01` | OCP-side interface package (consumed by `OpenCapTableNft-v01`) |
+| `NftApi-v01` | `Nft.Api.V1` — canonical `Nft` interface and types |
+| `NftReference-v01` | `Nft.Reference.V1` — reference registry, assets, metadata, receive authorization |
 
-`npm run codegen` merges OpenCapTable + NFT iface JS output where needed (`scripts/merge-nft-iface-codegen.ts`).
+`npm run codegen` runs `scripts/merge-nft-iface-codegen.ts` after both packages codegen: it copies `Nft/Api` from the API package into the reference package’s generated `lib/` so the standalone reference tarball exports **both** `Nft.Api` and `Nft.Reference` (the merged root `lib/` does the same for the NPM bundle).
+
+Older `OpenCapTableNftIface-v01` / `OpenCapTableNft-v01` DAR backups under `dars/` are unrelated to current source layout.
 
 ## References
 
