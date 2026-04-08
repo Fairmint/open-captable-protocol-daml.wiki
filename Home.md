@@ -55,6 +55,8 @@ export PATH="$HOME/.dpm/bin:$PATH"
 | `OpenCapTableProofOfOwnership-v01/` | Proof of ownership                          |
 | `NftApi-v01/`                       | `Nft` interface + shared NFT types (`Nft.Api.V1`) |
 | `NftReference-v01/`                 | Reference impl: registry, assets, metadata (`Nft.Reference.V1`) |
+| `EquityCertificateShared/`          | Shared equity certificate types and validation |
+| `EquityCertificate-v01/`            | Certificate + registry DAML (`EquityCertificate` package) |
 | `Shared/`                           | Shared helpers/types                        |
 | `CantonPayments/`                   | Payment streams                             |
 | `CouponMinter/`                     | Coupon minting contracts                    |
@@ -324,6 +326,8 @@ The package `@fairmint/open-captable-protocol-daml-js` is automatically publishe
 
 The published tarball includes one **merged `lib/`** directory (OCP, reports, CantonPayments, NFT packages, and bundled Splice/DA paths codegen needs). The root export exposes `Fairmint`, `Nft`, `CantonPayments`, `DA`, and `Splice`, plus **`OCP_TEMPLATES`**: stable aliases for `CapTable`, `IssuerAuthorization`, and `OcpFactory` `templateId` values (same as the nested `Fairmint.OpenCapTable.*` modules). Subpath imports use `package.json` `exports` (e.g. `@fairmint/open-captable-protocol-daml-js/lib/...`).
 
+Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`) are built and tested in this monorepo but **are not** merged into that published `lib/`—`npm run codegen` only runs JS codegen for OCP, Shared, Reports, NFT API/Reference (then CantonPayments) before bundling.
+
 ### How It Works
 
 1. **Create a PR** with your changes
@@ -381,7 +385,7 @@ See [[ADRs]] for the full ADR index.
 | `canton-fairmint-sdk`    | Shared TypeScript utilities                           | `AGENTS.md`                                                              |
 | `canton-node-sdk`        | Low-level Canton client                               | `AGENTS.md`, [sdk.canton.fairmint.com](https://sdk.canton.fairmint.com/) |
 | `ocp-canton-sdk`         | High-level OCP TypeScript SDK                         | `AGENTS.md`, [ocp.canton.fairmint.com](https://ocp.canton.fairmint.com/) |
-| `ocp-equity-certificate` | Soulbound equity certificate smart contracts          | `AGENTS.md`                                                              |
+| `ocp-equity-certificate` | See also (SDK/tooling); equity certificate DAML lives in this repo — [[EquityCertificate-Module]] | `AGENTS.md` |
 
 ## Living Document
 

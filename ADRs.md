@@ -21,6 +21,10 @@ This page indexes all Architecture Decision Records (ADRs) for the open-captable
 | **Proposed** | Design under discussion, not yet approved |
 | **Implemented** | Design approved AND supporting code/contracts are implemented |
 
+## Tracked without a formal ADR page
+
+- **In-repo equity certificate DAML** — Packages `EquityCertificateShared` and `EquityCertificate` (sources under `EquityCertificateShared/`, `EquityCertificate-v01/`). No standalone ADR wiki page; layout and tests are documented on [[EquityCertificate-Module]].
+
 ## Adding a New ADR
 
 1. Add a wiki page `ADR-NNN-Short-Title.md` (GitHub wiki naming)

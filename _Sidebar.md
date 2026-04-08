@@ -14,6 +14,7 @@
 
 ## Modules
 * [[OpenCapTable-Module]]
+* [[EquityCertificate-Module]]
 * [[CantonPayments]]
   * [[CantonPayments-Airdrop-Design]]
   * [[CantonPayments-Personal-Airdrop-Design]]

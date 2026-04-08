@@ -82,6 +82,23 @@ CapTable / OcpFactory flow above is unchanged. NFT contracts live in two DAML pa
 
 Older `OpenCapTableNftIface-v01` / `OpenCapTableNft-v01` DAR backups under `dars/` are unrelated to current source layout.
 
+## Equity certificate packages (separate from OcpFactory)
+
+Independent of the factory chain above. `EquityCertificate` depends on `EquityCertificateShared` and NFT DARs.
+
+| Package | Role |
+|---------|------|
+| `EquityCertificateShared` | Types (`Types.daml`), shared validation |
+| `EquityCertificate` (`EquityCertificate-v01/`) | `Certificate`, `CertificateRegistry` |
+
+```mermaid
+flowchart LR
+  ECS[EquityCertificateShared] --> EC[EquityCertificate]
+  NFT[NftApi / NftReference] --> EC
+```
+
+See [[EquityCertificate-Module]].
+
 ## References
 
 - [[ADR-002-Stateful-Issuer]] - Stateful Cap Table design

@@ -33,13 +33,20 @@ npm run upgrade-package -- --package Subscriptions --type minor
 
 ## Available Packages
 
-Current packages that can be upgraded:
+Current packages that can be upgraded (see root `multi-package.yaml` for the full set):
 
-- `Subscriptions` (currently at `CantonPayments`)
-- `OpenCapTable` (currently at `OpenCapTable-v34`)
-- `OpenCapTableReports` (currently at `OpenCapTableReports-v01`)
-- `OpenCapTableProofOfOwnership` (currently at `OpenCapTableProofOfOwnership-v01`)
+- `OpenCapTable` → `OpenCapTable-v34`
+- `OpenCapTableReports` → `OpenCapTableReports-v01`
+- `OpenCapTableProofOfOwnership` → `OpenCapTableProofOfOwnership-v01`
+- `NftApi` → `NftApi-v01`
+- `NftReference` → `NftReference-v01`
+- `EquityCertificate` → `EquityCertificate-v01`
+- `EquityCertificateShared` (no `-vNN` folder suffix)
+- `Subscriptions` (alias for `CantonPayments` folder)
+- `CouponMinter`
 - `Shared` (no version suffix)
+
+`Test` is a dependent package (not typically version-bumped like the libraries above).
 
 ## Workflow
 

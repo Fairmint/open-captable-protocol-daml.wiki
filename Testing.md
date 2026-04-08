@@ -18,3 +18,5 @@ npm run test
 ```
 
 Tests are organized by package and live in the `Test/` directory. They use DAML Script for end-to-end testing of contract interactions (including NFT registry flows where covered by `Test/daml/`).
+
+`Test/daml.yaml` data-dependencies include equity certificate DARs; equity coverage lives under `Test/daml/Fairmint/EquityCertificate/`.
