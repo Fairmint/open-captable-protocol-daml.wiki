@@ -322,7 +322,7 @@ See [[DAR-Backup]] for full documentation.
 
 The package `@fairmint/open-captable-protocol-daml-js` is automatically published to NPM when changes are merged to `main`.
 
-The published tarball includes one **merged `lib/`** directory (OCP, reports, CantonPayments, NFT packages, and bundled Splice/DA paths codegen needs). The root export exposes `Nft.Api.V1` and `Nft.Reference.V1` alongside OCP modules. Subpath imports use `package.json` `exports` (e.g. `@fairmint/open-captable-protocol-daml-js/lib/...`).
+The published tarball includes one **merged `lib/`** directory (OCP, reports, CantonPayments, NFT packages, and bundled Splice/DA paths codegen needs). The root export exposes `Fairmint`, `Nft`, `CantonPayments`, `DA`, and `Splice`, plus **`OCP_TEMPLATES`**: stable aliases for `CapTable`, `IssuerAuthorization`, and `OcpFactory` `templateId` values (same as the nested `Fairmint.OpenCapTable.*` modules). Subpath imports use `package.json` `exports` (e.g. `@fairmint/open-captable-protocol-daml-js/lib/...`).
 
 ### How It Works
 

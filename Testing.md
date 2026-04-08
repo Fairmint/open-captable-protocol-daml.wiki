@@ -2,7 +2,7 @@
 
 DAML Script tests live in `Test/` at the repo root. Run them with `npm run test` from the repository root (not from `Test/` alone).
 
-CI also runs `npm run verify-package` after codegen: TypeScript import checks and a Node runtime smoke load of the merged publishable `lib/`.
+CI also runs `npm run verify-package` after codegen: TypeScript import checks, a Node runtime smoke load of the merged publishable `lib/`, and checks that `OCP_TEMPLATES` matches the generated `templateId` fields for CapTable, IssuerAuthorization, and OcpFactory.
 
 ## Test Requirements
 
