@@ -2,12 +2,12 @@
 
 **Date**: 2026-04-07  
 **PR**: [#200](https://github.com/Fairmint/open-captable-protocol-daml/pull/200)  
-**Follow-up**: [#203](https://github.com/Fairmint/open-captable-protocol-daml/pull/203) — NFT DAML consolidated under `NftApi-v01` / `NftReference-v01` (superseded `OpenCapTableNftIface-v01` / `OpenCapTableNft-v01` source removed; old DARs may remain under `dars/` for verification).  
+**Follow-up**: [#203](https://github.com/Fairmint/open-captable-protocol-daml/pull/203) — NFT DAML consolidated into first-party packages (superseded `OpenCapTableNftIface-v01` / `OpenCapTableNft-v01` sources; old DARs may remain under `dars/` for verification). [#205](https://github.com/Fairmint/open-captable-protocol-daml/pull/205) — package/directory names `NftApi-v01` / `NftReference-v01` and DAML module roots `Nft.Api.V1` / `Nft.Reference.V1`.  
 **Networks**: devnet, mainnet (OCP factory contract IDs in `generated/ocp-factory-contract-id.json`)
 
 ## Summary
 
-Adds first-party NFT API and reference packages (`NftApi-v01`, `NftReference-v01`), refreshes committed DAR backups and `dars.lock`, and updates deployment/tooling (including `create-ocp-factory.ts` and CI). Earlier experimental OCP-scoped NFT iface/impl packages were dropped in favor of this layout (see PR #203).
+Adds first-party NFT API and reference packages (`NftApi-v01`, `NftReference-v01`), refreshes committed DAR backups and `dars.lock`, and updates deployment/tooling (including `create-ocp-factory.ts` and CI). Earlier experimental OCP-scoped NFT iface/impl packages were dropped in favor of this layout (see PRs #203, #205).
 
 ## Packages touched (high level)
 
