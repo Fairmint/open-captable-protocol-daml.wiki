@@ -2,7 +2,7 @@
 
 **Date**: 2026-04-07  
 **PR**: [#200](https://github.com/Fairmint/open-captable-protocol-daml/pull/200)  
-**Follow-up**: [#203](https://github.com/Fairmint/open-captable-protocol-daml/pull/203) — NFT DAML consolidated into first-party packages (superseded `OpenCapTableNftIface-v01` / `OpenCapTableNft-v01` sources; old DARs may remain under `dars/` for verification). [#205](https://github.com/Fairmint/open-captable-protocol-daml/pull/205) — package/directory names `NftApi-v01` / `NftReference-v01` and DAML module roots `Nft.Api.V1` / `Nft.Reference.V1`. [#207](https://github.com/Fairmint/open-captable-protocol-daml/pull/207) — stable OpenCapTable DAR in the npm package (`opencaptable.dar` export; see [[Home]]).  
+**Follow-up**: [#203](https://github.com/Fairmint/open-captable-protocol-daml/pull/203) — NFT DAML consolidated into first-party packages (superseded `OpenCapTableNftIface-v01` / `OpenCapTableNft-v01` sources; old DARs may remain under `dars/` for verification). [#205](https://github.com/Fairmint/open-captable-protocol-daml/pull/205) — package/directory names `NftApi-v01` / `NftReference-v01` and DAML module roots `Nft.Api.V1` / `Nft.Reference.V1`. [#207](https://github.com/Fairmint/open-captable-protocol-daml/pull/207) — stable OpenCapTable DAR in the npm package (`opencaptable.dar` export; see [[Home]]). [#210](https://github.com/Fairmint/open-captable-protocol-daml/pull/210) — restore `OCP_TEMPLATES` on merged `lib/` root index (`create-root-index.ts`) and enforce in `test:imports` / `verify-merged-lib`.  
 **Networks**: devnet, mainnet (OCP factory contract IDs in `generated/ocp-factory-contract-id.json`)
 
 ## Summary
