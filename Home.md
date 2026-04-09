@@ -207,10 +207,7 @@ scripts/codegen/captable-config.yaml   # Config: validations, processing tiers
 
 ### Running the Generator
 
-```bash
-npm run codegen:captable    # Regenerate CapTable.daml
-npm run build               # Also runs codegen before building
-```
+`CapTable.daml` is regenerated as part of `npm run build` (via `scripts/codegen/generate-captable.ts`). There is no separate npm script—run a full build from the repo root after changing OCF types or generator config.
 
 ### Config Structure
 
@@ -325,6 +322,8 @@ See [[DAR-Backup]] for full documentation.
 The package `@fairmint/open-captable-protocol-daml-js` is automatically published to NPM when changes are merged to `main`.
 
 The published tarball includes one **merged `lib/`** directory (OCP, reports, CantonPayments, NFT packages, and bundled Splice/DA paths codegen needs). The root export exposes `Fairmint`, `Nft`, `CantonPayments`, `DA`, and `Splice`, plus **`OCP_TEMPLATES`**: stable aliases for `CapTable`, `IssuerAuthorization`, and `OcpFactory` `templateId` values (same as the nested `Fairmint.OpenCapTable.*` modules). Subpath imports use `package.json` `exports` (e.g. `@fairmint/open-captable-protocol-daml-js/lib/...`).
+
+**OpenCapTable DAR (npm):** The package also publishes a **stable subpath** `@fairmint/open-captable-protocol-daml-js/opencaptable.dar`, resolved to `published-dars/OpenCapTable.dar` in the tarball. That file is produced at the end of `npm run codegen` (which copies the built DAR from `OpenCapTable-v34/.daml/dist/` after `npm run build`). It is gitignored locally; CI and `npm publish` run codegen so consumers always get the DAR matching the published JS. In Node, resolve the absolute path with `require.resolve('@fairmint/open-captable-protocol-daml-js/opencaptable.dar')` or `createRequire(import.meta.url).resolve(...)` from ESM.
 
 Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`) are built and tested in this monorepo but **are not** merged into that published `lib/`—`npm run codegen` only runs JS codegen for OCP, Shared, Reports, NFT API/Reference (then CantonPayments) before bundling.
 

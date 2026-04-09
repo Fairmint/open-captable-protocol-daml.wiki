@@ -1,6 +1,8 @@
 # DAR File Backup System
 
-This directory preserves versioned DAR (DAML Archive) files that have been uploaded to mainnet/devnet. Since DAML builds are only deterministic when using the exact same compiler version, we store the exact bytes of published packages here.
+The repo `dars/` tree preserves versioned DAR (DAML Archive) files that have been uploaded to mainnet/devnet. Since DAML builds are only deterministic when using the exact same compiler version, we store the exact bytes of published packages here.
+
+**Not the same as the npm DAR:** The published JS package `@fairmint/open-captable-protocol-daml-js` also ships a copy of the current OpenCapTable DAR under a stable export path (`opencaptable.dar` → `published-dars/OpenCapTable.dar`; see the **NPM Publishing** section on [[Home]]). That artifact is for **downstream tooling** tied to the npm release, while `dars/` is the **canonical backup** of deployed package/version pairs for verification and rollback.
 
 ## Why We Need This
 
@@ -12,7 +14,7 @@ This directory preserves versioned DAR (DAML Archive) files that have been uploa
 
 ```
 dars/
-├── README.md                          # This file
+├── README.md                          # Human overview (see also this wiki page)
 ├── dars.lock                          # Hash manifest for CI verification
 ├── OpenCapTable-v34/
 │   └── 0.0.1/
