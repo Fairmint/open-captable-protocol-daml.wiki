@@ -2,7 +2,7 @@
 
 DAML Script tests live in `Test/` at the repo root. Run them with `npm run test` from the repository root (not from `Test/` alone).
 
-CI also runs `npm run verify-package` after codegen: `verify-package-imports`, **`verify-merged-lib`** (required bundled files, no `Nft/Reference`→root index cycle, `require('./lib/index.js')`, root **`OCP_TEMPLATES`** present, and **`openCapTableDarPath` root re-exports** match the subpath module), **`test:imports`** (asserts `OCP_TEMPLATES.capTable`, `issuerAuthorization`, and `ocpFactory`). See **DAR path resolution** on [[Home]] for `resolveOpenCapTableDarPath` / `OPEN_CAP_TABLE_DAR_PATH`.
+CI also runs `npm run verify-package` after codegen: `verify-package-imports`, **`verify-merged-lib`** (required bundled files, no `Nft/Reference`→root index cycle, `require('./lib/index.js')`, root **`OCP_TEMPLATES`**, subpath **`openCapTableDarPath`**, and **no DAR helpers on the root index**—browser/Next safety), **`test:imports`** (asserts `OCP_TEMPLATES.capTable`, `issuerAuthorization`, and `ocpFactory`). See **DAR path resolution** on [[Home]] for `resolveOpenCapTableDarPath` / `OPEN_CAP_TABLE_DAR_PATH`.
 
 ## Test Requirements
 

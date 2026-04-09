@@ -325,12 +325,12 @@ The published tarball includes one **merged `lib/`** directory (OCP, reports, Ca
 
 **OpenCapTable DAR (npm):** The package also publishes a **stable subpath** `@fairmint/open-captable-protocol-daml-js/opencaptable.dar`, resolved to `published-dars/OpenCapTable.dar` in the tarball. That file is produced at the end of `npm run codegen` (which copies the built DAR from `OpenCapTable-v34/.daml/dist/` after `npm run build`). It is gitignored locally; CI and `npm publish` run codegen so consumers always get the DAR matching the published JS.
 
-- **Programmatic path:** import `getOpenCapTableDarPath()` from `@fairmint/open-captable-protocol-daml-js/openCapTableDarPath` (returns an absolute path; throws if the staged DAR is missing—e.g. corrupt install or checkout without codegen). The module also exports `OPEN_CAP_TABLE_DAR_EXPORT_SUBPATH` (`'./opencaptable.dar'`), matching `package.json` `exports["./opencaptable.dar"]` for bundlers and tooling that need that subpath explicitly.
+- **Programmatic path:** import `getOpenCapTableDarPath()`, `resolveOpenCapTableDarPath()`, `OPEN_CAP_TABLE_DAR_PATH_ENV`, and `OPEN_CAP_TABLE_DAR_EXPORT_SUBPATH` **only** from `@fairmint/open-captable-protocol-daml-js/openCapTableDarPath` (Node `fs`; not exposed on the package root so Next.js and other browser bundles stay valid). Returns an absolute path; throws if the staged DAR is missing—e.g. corrupt install or checkout without codegen. `OPEN_CAP_TABLE_DAR_EXPORT_SUBPATH` is `'./opencaptable.dar'`, matching `package.json` `exports["./opencaptable.dar"]` for bundlers and tooling.
 - **Resolver-style:** `require.resolve('@fairmint/open-captable-protocol-daml-js/opencaptable.dar')` or `createRequire(import.meta.url).resolve(...)` from ESM.
 
 #### DAR path resolution (`resolveOpenCapTableDarPath`)
 
-For tests and local tooling, prefer **`resolveOpenCapTableDarPath()`** (same import path as above, also **re-exported from the package root** with `getOpenCapTableDarPath`, `OPEN_CAP_TABLE_DAR_PATH_ENV`, and `OPEN_CAP_TABLE_DAR_EXPORT_SUBPATH`). Source in-repo: [`scripts/npm-published-lib/openCapTableDarPath.ts`](https://github.com/fairmint/open-captable-protocol-daml/blob/main/scripts/npm-published-lib/openCapTableDarPath.ts).
+For tests and local tooling, use **`resolveOpenCapTableDarPath()`** from the same subpath as above. The merged root `lib/index.js` intentionally **does not** re-export these helpers. Source in-repo: [`scripts/npm-published-lib/openCapTableDarPath.ts`](https://github.com/fairmint/open-captable-protocol-daml/blob/main/scripts/npm-published-lib/openCapTableDarPath.ts).
 
 **Resolution order:**
 
@@ -341,7 +341,7 @@ For tests and local tooling, prefer **`resolveOpenCapTableDarPath()`** (same imp
 
 If the packaged DAR is missing and steps 3–4 do not yield a file, the thrown `Error` may set **`cause`** to the original packaged-DAR error (`Error` instances only), with a message that hints at env/sibling options.
 
-**CI:** `npm run verify-package` runs `verify-merged-lib`, which checks that `lib/openCapTableDarPath.js` exists and root `lib/index.js` re-exports the same resolver as the subpath module.
+**CI:** `npm run verify-package` runs `verify-merged-lib`, which checks that `lib/openCapTableDarPath.js` exists and root `lib/index.js` does **not** export DAR path helpers (same invariant as `test:imports`: keep `fs` off the browser-facing entry).
 
 Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`) are built and tested in this monorepo but **are not** merged into that published `lib/`—`npm run codegen` only runs JS codegen for OCP, Shared, Reports, NFT API/Reference (then CantonPayments) before bundling.
 
@@ -351,7 +351,7 @@ Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`)
 2. **Get it reviewed** and approved
 3. **Merge to main** - CI automatically:
    - Builds DAML packages and generates TypeScript bindings
-   - Runs `npm run verify-package` (import checks, `verify-merged-lib` + `test:imports`, including DAR path root re-exports)
+   - Runs `npm run verify-package` (import checks, `verify-merged-lib` + `test:imports`, including DAR path subpath + root-index separation)
    - Increments the patch version in `package.json`
    - Generates a changelog from commits since last release
    - Publishes to NPM
