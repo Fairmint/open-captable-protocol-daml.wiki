@@ -328,6 +328,21 @@ The published tarball includes one **merged `lib/`** directory (OCP, reports, Ca
 - **Programmatic path:** import `getOpenCapTableDarPath()` from `@fairmint/open-captable-protocol-daml-js/openCapTableDarPath` (returns an absolute path; throws if the staged DAR is missing—e.g. corrupt install or checkout without codegen). The module also exports `OPEN_CAP_TABLE_DAR_EXPORT_SUBPATH` (`'./opencaptable.dar'`), matching `package.json` `exports["./opencaptable.dar"]` for bundlers and tooling that need that subpath explicitly.
 - **Resolver-style:** `require.resolve('@fairmint/open-captable-protocol-daml-js/opencaptable.dar')` or `createRequire(import.meta.url).resolve(...)` from ESM.
 
+#### DAR path resolution (`resolveOpenCapTableDarPath`)
+
+For tests and local tooling, prefer **`resolveOpenCapTableDarPath()`** (same import path as above, also **re-exported from the package root** with `getOpenCapTableDarPath`, `OPEN_CAP_TABLE_DAR_PATH_ENV`, and `OPEN_CAP_TABLE_DAR_EXPORT_SUBPATH`). Source in-repo: [`scripts/npm-published-lib/openCapTableDarPath.ts`](https://github.com/fairmint/open-captable-protocol-daml/blob/main/scripts/npm-published-lib/openCapTableDarPath.ts).
+
+**Resolution order:**
+
+1. **`OPEN_CAP_TABLE_DAR_PATH`** — if set, must point to an existing `.dar` (absolute or relative to `process.cwd()`); throws if set but the file is missing.
+2. **Packaged DAR** — `getOpenCapTableDarPath()` (normal install).
+3. **`siblingDarPath`** — optional path (absolute, or relative to **`siblingSearchFrom`**); ignored unless it resolves to an existing file. Relative `siblingDarPath` without `siblingSearchFrom` throws.
+4. **Default sibling layout** — when **`siblingSearchFrom`** is the dependent repo root: `{siblingSearchFrom}/../open-captable-protocol-daml/published-dars/OpenCapTable.dar` (monorepo dev against a sibling checkout).
+
+If the packaged DAR is missing and steps 3–4 do not yield a file, the thrown `Error` may set **`cause`** to the original packaged-DAR error (`Error` instances only), with a message that hints at env/sibling options.
+
+**CI:** `npm run verify-package` runs `verify-merged-lib`, which checks that `lib/openCapTableDarPath.js` exists and root `lib/index.js` re-exports the same resolver as the subpath module.
+
 Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`) are built and tested in this monorepo but **are not** merged into that published `lib/`—`npm run codegen` only runs JS codegen for OCP, Shared, Reports, NFT API/Reference (then CantonPayments) before bundling.
 
 ### How It Works
@@ -336,7 +351,7 @@ Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`)
 2. **Get it reviewed** and approved
 3. **Merge to main** - CI automatically:
    - Builds DAML packages and generates TypeScript bindings
-   - Runs `npm run verify-package` (static import checks plus a Node load of `lib/index.js` for the merged bundle)
+   - Runs `npm run verify-package` (import checks, `verify-merged-lib` + `test:imports`, including DAR path root re-exports)
    - Increments the patch version in `package.json`
    - Generates a changelog from commits since last release
    - Publishes to NPM
