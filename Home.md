@@ -379,6 +379,8 @@ When adding or modifying contract creation scripts (e.g., `create-*-factory.ts`)
 - Network-specific party IDs
 - Script location and output files
 
+**OcpFactory** (`scripts/create-ocp-factory.ts`): submits via **Intellect** only so `system_operator` is the Intellect/Catalyst participant (not 5n). `upload-dar` still targets both Intellect and 5n so either participant can exercise vetted contracts.
+
 ## Architecture Decision Records
 
 | # | Title | Status |
