@@ -94,6 +94,14 @@ The CI will reject any PR that modifies existing DAR files without a correspondi
 
 ## Troubleshooting
 
+### Mainnet upload: `NOT_VALID_UPGRADE_PACKAGE` (CantonPayments / Splice)
+
+Canton’s default upload path **vets** new packages immediately. If the new DAR is **not** an LF-valid upgrade of an already-vetted **same package name** (often because **embedded splice-amulet** changed between builds), upload fails with `NOT_VALID_UPGRADE_PACKAGE`.
+
+**Operational playbook:** upload with **`--no-vet`**, then vet the new main package id via **`POST /v2/package-vetting`** with operator force flags if your node policy allows it. **Regenerate JS** (`npm run codegen`) after any `splice-amulet` data-dependency change so Node does not `require('daml.js/splice-amulet-0.1.xx')` for the wrong version.
+
+Full write-up: [[CantonPayments-Splice-Lineage-and-DAR-Upload]].
+
 ### "DAR already exists" error
 
 If you see this error when running `backup-dar`, it means the DAR for that package/version already exists. This is intentional—we never overwrite backed-up DARs. If you need to deploy changes, bump the version number.

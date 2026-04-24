@@ -4,6 +4,7 @@ A general-purpose DAML package for recurring payment streams using Splice Amulet
 
 ## Related Pages
 
+- [[CantonPayments-Splice-Lineage-and-DAR-Upload]] - Splice-amulet pins, mainnet upload (`--no-vet`), vetting, JS codegen
 - [[CantonPayments-Airdrop-Design]] - Airdrop contract design
 - [[CantonPayments-Personal-Airdrop-Design]] - PersonalAirdrop factory pattern design
 - [[CantonPayments-Personal-Airdrop-Scripts]] - Scripts for managing PersonalAirdrops

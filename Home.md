@@ -303,6 +303,8 @@ See [[Upgrade-Guide]] for full documentation.
    npm run verify-dars
    ```
 
+**CantonPayments + Splice:** If mainnet upload fails with `NOT_VALID_UPGRADE_PACKAGE` across splice lineages, or you change `splice-amulet` in `daml.yaml`, read [[CantonPayments-Splice-Lineage-and-DAR-Upload]] before iterating.
+
 ## DAR File Backup System
 
 DAR files uploaded to mainnet are backed up in `dars/` to preserve the exact bytes. DAML builds are only deterministic with the same compiler version.
