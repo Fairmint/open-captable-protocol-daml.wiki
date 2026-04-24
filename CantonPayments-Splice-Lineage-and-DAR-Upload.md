@@ -2,7 +2,19 @@
 
 Playbook and learnings from shipping **CantonPayments** when the participant already vets an older build that **embedded a different splice-amulet DAR** (different LF package id / API surface).
 
-## TL;DR root cause (the original failure)
+## What broke first (before `NOT_VALID_UPGRADE_PACKAGE`)
+
+The first surfaced problem was **not** upload vetting. It was **mainnet Personal Airdrop payouts** failing in batches (`payAllPersonalAirdrops` / rewards job), with Canton returning:
+
+**`INTERPRETATION_UPGRADE_ERROR_TRANSLATION_FAILED`** (HTTP 400) on command submit.
+
+**Meaning:** On-ledger **`PersonalAirdrop`** (and similar) contracts still lived on **older `CantonPayments` package ids**, while the participant/runtime was resolving **preferred** templates against a **newer vetted** `CantonPayments` package. Canton tried to **translate** those old contracts through an **upgrade** path; translation failed, so **every batch** in the round failed. That is distinct from “bad `LockedAmulet` choice args” or generic network errors—it is **stale ACS + package preference / upgrade graph**.
+
+**Implication:** Fixing payout health often requires a **coherent package story**: either migrate contracts through a **real** supported upgrade, or operate explicitly across two vetted incompatible lineages (operational cost). Building a **new** DAR (e.g. re-pinning splice-amulet) is a separate step from fixing translation for **existing** contract ids.
+
+---
+
+## Later: `NOT_VALID_UPGRADE_PACKAGE` on DAR upload (different layer)
 
 1. **`NOT_VALID_UPGRADE_PACKAGE` on upload**  
    Default `POST /v2/packages` **uploads the DAR and vets packages in one step** (`vetAllPackages` defaults to true in the JSON API). Canton runs **strict upgrade validation** across the **same DAML package name** lineage (e.g. `CantonPayments` v0.0.40 → v0.0.42).  
