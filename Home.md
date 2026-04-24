@@ -303,7 +303,7 @@ See [[Upgrade-Guide]] for full documentation.
    npm run verify-dars
    ```
 
-**CantonPayments + Splice:** If mainnet upload fails with `NOT_VALID_UPGRADE_PACKAGE` across splice lineages, or you change `splice-amulet` in `daml.yaml`, read [[CantonPayments-Splice-Lineage-and-DAR-Upload]] before iterating.
+**CantonPayments + Splice:** If mainnet upload fails with `NOT_VALID_UPGRADE_PACKAGE` across splice lineages, or you change `splice-amulet` in `daml.yaml`, read [[CantonPayments-Splice-Lineage-and-DAR-Upload]] before iterating. **Pins after [#214](https://github.com/Fairmint/open-captable-protocol-daml/pull/214) (2026-04-24):** Splice **0.5.18**, `splice-amulet` **0.1.16**, `Shared` **0.0.10**, `CantonPayments` **0.0.42** (see `libs/splice` and `daml.yaml`; [[Release-2026-04-24-splice-0-5-18-shared-cantonpayments-ci]]).
 
 ## DAR File Backup System
 

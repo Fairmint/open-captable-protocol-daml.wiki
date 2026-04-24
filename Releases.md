@@ -12,6 +12,7 @@ YYYY.MM.DD-title.md
 
 | Date | Title | Networks |
 |------|-------|----------|
+| 2026-04-24 | [[Release-2026-04-24-splice-0-5-18-shared-cantonpayments-ci]] | mainnet (CantonPayments 0.0.42; see `dars.lock` for all artifacts) |
 | 2026-04-07 | [[Release-2026-04-07-nft-packages-ocp-factory-artifact]] | devnet, mainnet |
 | 2026-03-05 | [[Release-2026-03-05-ocp-v32-pps-based-conversion-rename]] | devnet, mainnet |
 | 2026-02-17 | [[Release-2026-02-17-ocp-v31-archive-captable]] | devnet |

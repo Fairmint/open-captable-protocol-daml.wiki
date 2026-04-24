@@ -24,6 +24,7 @@
 * [[Testing]]
 * [[DAR-Backup]]
 * [[Releases]]
+  * [[Release-2026-04-24-splice-0-5-18-shared-cantonpayments-ci]]
   * [[Release-2026-04-07-nft-packages-ocp-factory-artifact]]
   * [[Release-2026-03-05-ocp-v32-pps-based-conversion-rename]]
   * [[Release-2026-02-17-ocp-v31-archive-captable]]
