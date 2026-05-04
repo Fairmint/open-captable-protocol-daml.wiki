@@ -14,14 +14,19 @@ As of [#217](https://github.com/Fairmint/open-captable-protocol-daml/pull/217), 
 
 ## Directory Structure
 
+The exact set of backed-up artifacts is defined by **`dars/dars.lock`** (and the matching paths under `dars/`). Example layout:
+
 ```
 dars/
 ├── README.md                          # Human overview (see also this wiki page)
 ├── dars.lock                          # Hash manifest for CI verification
-└── OpenCapTable-v34/
-    └── 0.0.1/
-        └── OpenCapTable-v34.dar       # Current OpenCapTable backup path
+├── OpenCapTable-v34/
+│   └── 0.0.1/
+│       └── OpenCapTable-v34.dar       # Current core OCP package backup
+└── …                                  # Additional rows per dars.lock
 ```
+
+**Related archives:** Historical DAR backups for packages that are no longer stored under this repo’s `dars/` tree may also be maintained in **[Fairmint/daml](https://github.com/Fairmint/daml)** alongside its lockfile.
 
 ## Using the Backup System
 
