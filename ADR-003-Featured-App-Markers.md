@@ -138,7 +138,7 @@ The StockTransfer OCF schema does not include a price field. When price is not a
 ## References
 
 - [[ADR-002-Stateful-Issuer]] - Stateful Cap Table
-- [[ADR-004-CouponMinter]] - CouponMinter Contract implementation
+- **CouponMinter** implementation and docs: **[`fairmint/daml`](https://github.com/fairmint/daml)** (not maintained in this open repo)
 - [Splice Featured App API](https://github.com/digital-asset/decentralized-canton-sync)
 
 ---
@@ -147,7 +147,7 @@ The StockTransfer OCF schema does not include a price field. When price is not a
 
 | Date | Change | PR |
 |------|--------|-----|
-| 2026-01-13 | Status updated to Implemented (CouponMinter contract implemented per ADR-004) | — |
+| 2026-01-13 | Status updated to Implemented (CouponMinter shipped in Fairmint DAML monorepo) | — |
 | 2026-01-12 | Changed to value-based coupons, added CouponMinter service | — |
 | 2026-01-09 | Created proposal | — |
 

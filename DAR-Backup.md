@@ -96,13 +96,11 @@ The CI will reject any PR that modifies existing DAR files without a correspondi
 
 ## Troubleshooting
 
-### Mainnet upload: `NOT_VALID_UPGRADE_PACKAGE` (CantonPayments / Splice)
+### Mainnet upload: `NOT_VALID_UPGRADE_PACKAGE` (Splice / lineage)
 
 Canton’s default upload path **vets** new packages immediately. If the new DAR is **not** an LF-valid upgrade of an already-vetted **same package name** (often because **embedded splice-amulet** changed between builds), upload fails with `NOT_VALID_UPGRADE_PACKAGE`.
 
-**Operational playbook:** upload with **`--no-vet`**, then vet the new main package id via **`POST /v2/package-vetting`** with operator force flags if your node policy allows it. **Regenerate JS** (`npm run codegen`) after any `splice-amulet` data-dependency change so Node does not `require('daml.js/splice-amulet-0.1.xx')` for the wrong version.
-
-Full write-up: [[CantonPayments-Splice-Lineage-and-DAR-Upload]].
+**Sketch of the escape hatch:** upload with **`--no-vet`**, then vet the new package id via **`POST /v2/package-vetting`** with operator force flags when your topology allows it. **Regenerate JS** (`npm run codegen`) after any `splice-amulet` data-dependency change so bundled imports match the built DAR. For CantonPayments and other multi-package lineages, follow the playbooks documented with **[`fairmint/daml`](https://github.com/fairmint/daml)**. In this repo, `npm run vet-package-allow-incompatible-upgrade` is a thin helper around forced vetting (see script header in `scripts/vet-package-allow-incompatible-upgrade.ts`).
 
 ### "DAR already exists" error
 

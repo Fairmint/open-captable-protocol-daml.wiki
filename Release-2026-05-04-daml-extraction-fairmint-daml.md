@@ -23,4 +23,4 @@ Root [`multi-package.yaml`](https://github.com/fairmint/open-captable-protocol-d
 
 ## Docs
 
-Wiki pages for CantonPayments, Reports, equity certificate, etc. remain as **design/history**; **source paths** in those pages may point at the `fairmint/daml` repo, not this tree.
+This **public** wiki is **OCP-only**. Pages that documented CantonPayments, NFT, Reports, equity certificate, CouponMinter, proof-of-ownership, and similar packages **were removed** from this wiki; maintain that material in **[`fairmint/daml`](https://github.com/fairmint/daml)** (and consumer repos) instead of duplicating it here.

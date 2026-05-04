@@ -5,7 +5,7 @@
 ## Clone This Wiki
 
 ```bash
-if [ -d wiki/.git ]; then git -C wiki pull; else git clone https://github.com/fairmint/open-captable-protocol-daml.wiki.git wiki; fi
+if [ -d wiki/.git ]; then git -C wiki pull; else git clone https://github.com/Fairmint/open-captable-protocol-daml.wiki.git wiki; fi
 ```
 
 ## Quick Commands
@@ -65,8 +65,7 @@ All OCF object types are implemented. See
 [ADR-001](https://github.com/fairmint/canton/blob/main/docs/developer/adr/001-ocf-captable-on-canton.md)
 for architecture and excluded/deprecated types.
 
-**Tasks:** Tracked in [Linear](https://linear.app/fairmint) under the **Eng** team (including NFT
-and OCP contract work). See
+**Tasks:** Tracked in [Linear](https://linear.app/fairmint) under the **Eng** team (OCP and related contract work). See
 [canton/AGENTS.md](https://github.com/fairmint/canton/blob/main/AGENTS.md#linear-integration) for
 Linear workflow.
 
@@ -133,7 +132,7 @@ Skip the one-line summary in test-only modules if it adds no signal.
 Non-test modules start with a one-line file summary (before `module`), then `module ... where`, then the OCF object title and raw schema URL **before** imports, then the `template` and `data` definitions:
 
 ```daml
--- OCF convertible cancellation transaction template and data; referenced from the generated CapTable with other OCF records, and used by tests, NFT integrations, and ownership proofs.
+-- OCF convertible cancellation transaction template and data; referenced from the generated CapTable with other OCF records, and used by tests and integrations.
 module Fairmint.OpenCapTable.OCF.ConvertibleCancellation where
 
 -- Object - Convertible Cancellation Transaction
@@ -296,7 +295,7 @@ See [[Upgrade-Guide]] for full documentation.
    npm run verify-dars
    ```
 
-**CantonPayments + Splice:** Upload/vetting playbooks in [[CantonPayments-Splice-Lineage-and-DAR-Upload]] and release [[Release-2026-04-24-splice-0-5-18-shared-cantonpayments-ci]] still apply to deployed packages; **CantonPayments DAML** is maintained in `fairmint/daml`, not in this repo.
+**Other packages:** Upload, vetting, and Splice lineages for CantonPayments and related DAML are documented and operated from **[`fairmint/daml`](https://github.com/fairmint/daml)** — not this repository.
 
 ## DAR File Backup System
 
@@ -381,10 +380,8 @@ When adding or modifying contract creation scripts (e.g., `create-*-factory.ts`)
 | [ADR-001](https://github.com/fairmint/canton/blob/main/docs/developer/adr/001-ocf-captable-on-canton.md) | OCF Cap Table on Canton | Implemented |
 | [[ADR-002-Stateful-Issuer]] | Stateful Cap Table with OCF Object References | Implemented |
 | [[ADR-003-Featured-App-Markers]] | Value-Based Coupon Minting for OCP Transactions | Implemented |
-| [[ADR-004-CouponMinter]] | CouponMinter Contract | Implemented |
-| [[ADR-005-Canton-Payments]] | CantonPayments - Payment Streams and Airdrops | Implemented |
-| [[ADR-006-Reports]] | OpenCapTableReports Package | Implemented |
-| [[ADR-007-Proof-of-Ownership]] | Proof of Ownership Contract | Implemented |
+
+ADRs for CouponMinter, CantonPayments, Reports, proof-of-ownership, and other packages now in **`fairmint/daml`** are **not** listed in this public wiki — see [[ADRs]] and that repo’s documentation.
 
 See [[ADRs]] for the full ADR index.
 
@@ -399,7 +396,7 @@ See [[ADRs]] for the full ADR index.
 | `canton-fairmint-sdk` | Shared TypeScript utilities | `AGENTS.md` |
 | `canton-node-sdk` | Low-level Canton client | `AGENTS.md`, [sdk.canton.fairmint.com](https://sdk.canton.fairmint.com/) |
 | `ocp-canton-sdk` | High-level OCP TypeScript SDK | `AGENTS.md`, [ocp.canton.fairmint.com](https://ocp.canton.fairmint.com/) |
-| `ocp-equity-certificate` | SDK/tooling around equity certificates | Equity certificate **DAML** is in `fairmint/daml`; overview [[EquityCertificate-Module]] |
+| `ocp-equity-certificate` | SDK/tooling around equity certificates | Equity certificate **DAML** is in `fairmint/daml`; see [that repo’s wiki](https://github.com/fairmint/ocp-equity-certificate/wiki) for product docs |
 
 ## Living Document
 

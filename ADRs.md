@@ -1,32 +1,24 @@
 # Architecture Decision Records
 
-This page indexes all Architecture Decision Records (ADRs) for the open-captable-protocol-daml repository.
+This wiki indexes **Open Cap Table Protocol (OCP)** decisions for this repository. ADRs for other Fairmint DAML packages (CantonPayments, CouponMinter, Reports, proof-of-ownership, NFT, equity certificate, etc.) are maintained with **[`fairmint/daml`](https://github.com/fairmint/daml)**.
 
-## ADR Index
+## ADR index
 
 | # | Title | Status | Date |
 |---|-------|--------|------|
 | [ADR-001](https://github.com/fairmint/canton/blob/main/docs/developer/adr/001-ocf-captable-on-canton.md) | OCF Cap Table on Canton | Implemented | — |
 | [[ADR-002-Stateful-Issuer]] | Stateful Cap Table with OCF Object References | Implemented | 2026-01-08 |
 | [[ADR-003-Featured-App-Markers]] | Value-Based Coupon Minting for OCP Transactions | Implemented | 2026-01-13 |
-| [[ADR-004-CouponMinter]] | CouponMinter Contract | Implemented | 2026-01-13 |
-| [[ADR-005-Canton-Payments]] | CantonPayments - Payment Streams and Airdrops | Implemented | 2026-02-03 |
-| [[ADR-006-Reports]] | OpenCapTableReports Package | Implemented | 2026-02-03 |
-| [[ADR-007-Proof-of-Ownership]] | Proof of Ownership Contract | Implemented | 2026-02-03 |
 
-## Status Values
+## Status values
 
 | Status | Meaning |
 |--------|---------|
 | **Proposed** | Design under discussion, not yet approved |
 | **Implemented** | Design approved AND supporting code/contracts are implemented |
 
-## Tracked without a formal ADR page
+## Adding a new ADR (this repo)
 
-- **Equity certificate DAML** — Implemented per [[ADR-002-Stateful-Issuer]]-adjacent product needs; **sources** moved to `fairmint/daml` with [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216). Overview: [[EquityCertificate-Module]].
-
-## Adding a New ADR
-
-1. Add a wiki page `ADR-NNN-Short-Title.md` (GitHub wiki naming)
-2. Link it from this index and from [[Home]] if it is repository-scoped
-3. Reference it from release notes or Linear tasks when relevant
+1. Add a wiki page `ADR-NNN-Short-Title.md` (GitHub wiki naming).
+2. Link it from this index and from [[Home]] if it is OCP-scoped.
+3. Reference it from release notes or Linear tasks when relevant.
