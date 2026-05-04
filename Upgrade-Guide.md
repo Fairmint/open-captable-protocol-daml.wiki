@@ -1,118 +1,54 @@
 # DAML Package Upgrade Guide
 
-Quick reference for upgrading DAML packages in this repository.
+Quick reference for upgrading DAML packages.
 
-## Quick Commands
+## This repository (`open-captable-protocol-daml`)
 
-### Major Version Upgrade (v07 → v08)
+### Multi-package
 
-```bash
-npm run upgrade-package -- --package Subscriptions --type major
-```
+[`multi-package.yaml`](https://github.com/fairmint/open-captable-protocol-daml/blob/main/multi-package.yaml) lists **`OpenCapTable-v34`** and **`Test`**.
 
-### Minor Version Upgrade (0.0.1 → 0.0.2)
+### Commands
 
-```bash
-npm run upgrade-package -- --package Subscriptions --type minor
-```
-
-## What Gets Changed
-
-### Major Upgrade
-
-- ✅ Folder renamed (e.g., `OpenCapTable-v33/` → `OpenCapTable-v34/`)
-- ✅ Package name updated in `daml.yaml`
-- ✅ Version reset to `0.0.1` in `daml.yaml`
-- ✅ All file references updated across the repository
-- ✅ `multi-package.yaml` updated
-
-### Minor Upgrade
-
-- ✅ Version incremented in `daml.yaml` (e.g., `0.0.1` → `0.0.2`)
-- ✅ All version references updated across the repository
-
-## Available Packages
-
-Current packages that can be upgraded (see root `multi-package.yaml` for the full set):
-
-- `OpenCapTable` → `OpenCapTable-v34`
-- `OpenCapTableReports` → `OpenCapTableReports-v01`
-- `OpenCapTableProofOfOwnership` → `OpenCapTableProofOfOwnership-v01`
-- `NftApi` → `NftApi-v01`
-- `NftReference` → `NftReference-v01`
-- `EquityCertificate` → `EquityCertificate-v01`
-- `EquityCertificateShared` (no `-vNN` folder suffix)
-- `Subscriptions` (alias for `CantonPayments` folder)
-- `CouponMinter`
-- `Shared` (no version suffix)
-
-`Test` is a dependent package (not typically version-bumped like the libraries above).
-
-## Workflow
-
-1. **Run the upgrade script:**
-
-   ```bash
-   npm run upgrade-package -- --package <name> --type <major|minor>
-   ```
-
-2. **Review the changes:**
-
-   ```bash
-   git status
-   git diff
-   ```
-
-3. **Build and test:**
-
-   ```bash
-   npm run build && npm run test
-   ```
-
-4. **Commit the changes:**
-   ```bash
-   git add -A
-   git commit -m "Upgrade <package> to <new-version>"
-   ```
-
-## Examples
-
-### Example 1: Major Upgrade
+**Major version** (new folder, e.g. `OpenCapTable-v34` → `OpenCapTable-v35`):
 
 ```bash
-# Before: CantonPayments (version 0.2.3)
-npm run upgrade-package -- --package Subscriptions --type major
-# After: CantonPayments (version 0.0.1)
+npm run upgrade-package -- --package OpenCapTable --type major
 ```
 
-Files changed:
+The script resolves **`OpenCapTable`** to the versioned folder `OpenCapTable-vNN` (highest `NN`).
 
-- `CantonPayments/` → `CantonPayments/`
-- `CantonPayments/daml.yaml` (name and version fields)
-- `multi-package.yaml`
-- All scripts referencing `CantonPayments`
-- README files
-- Test files
-
-### Example 2: Minor Upgrade
+**Minor version** (patch bump in `OpenCapTable-v34/daml.yaml`):
 
 ```bash
-# Before: CantonPayments (version 0.2.3)
-npm run upgrade-package -- --package Subscriptions --type minor
-# After: CantonPayments (version 0.2.4)
+npm run upgrade-package -- --package OpenCapTable --type minor
 ```
 
-Files changed:
+### What gets changed
 
-- `CantonPayments/daml.yaml` (version field only)
-- Any files with hardcoded version strings
+**Major**
 
-## Script Details
+- Folder renamed (e.g. `OpenCapTable-v34/` → `OpenCapTable-v35/`)
+- `daml.yaml` name and version updated
+- Search/replace of version strings across the repo (per `scripts/upgrade-package.ts`)
 
-See `scripts/README.md` for full documentation of the upgrade script.
+**Minor**
 
-## Notes
+- `daml.yaml` patch version in the package folder
+- References to `OpenCapTable-v34-x.y.z` DAR strings updated where present
 
-- The script skips `node_modules`, `.daml`, `lib`, and `generated` directories
-- The script validates folder and version formats before making changes
-- Review all changes with `git diff` before committing
+### Workflow
+
+1. Run the upgrade script (or edit `daml.yaml` for a one-off patch).
+2. `git diff` / review.
+3. `npm run build && npm run test` (and `npm run codegen` / `npm run verify-package` if you publish JS).
+
+### Script details
+
+See `scripts/README.md` if present; implementation: `scripts/upgrade-package.ts`.
+
+---
+
+## Other Fairmint DAML (`fairmint/daml`)
+
+Upgrades for Shared, Reports, NFT, CantonPayments, equity certificate, CouponMinter, etc. happen in **[`fairmint/daml`](https://github.com/fairmint/daml)** — not in this tree (after [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216)).

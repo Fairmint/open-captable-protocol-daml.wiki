@@ -1,5 +1,7 @@
 # Canton Payment Streams
 
+> **Source layout:** CantonPayments DAML is maintained in **`fairmint/daml`** (see [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216)). File paths below describe the **module layout** of that package, not folders under `open-captable-protocol-daml`.
+
 A general-purpose DAML package for recurring payment streams using Splice Amulet.
 
 ## Related Pages

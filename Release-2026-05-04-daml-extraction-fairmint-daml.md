@@ -1,0 +1,26 @@
+# Release: DAML packages extracted to `fairmint/daml` (PR #216)
+
+**Date**: 2026-05-04  
+**PR**: [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216)  
+**Networks**: n/a (repository layout and npm surface; on-ledger deployments unchanged by this change alone)
+
+## Summary
+
+Closed-source and non–Open Cap Table DAML (e.g. Shared, Reports, proof-of-ownership, NFT API/Reference, CantonPayments, equity certificate, CouponMinter) now lives in **[`fairmint/daml`](https://github.com/fairmint/daml)**. This repository keeps **open** OCP: `OpenCapTable-v34/`, `Test/`, and JS/tooling.
+
+## NPM
+
+| Package | Scope |
+|--------|--------|
+| [`@fairmint/open-captable-protocol-daml-js`](https://www.npmjs.com/package/@fairmint/open-captable-protocol-daml-js) | OpenCapTable-v34 codegen: `Fairmint`, `DA`, `Splice`, **`OCP_TEMPLATES`**, `openCapTableDarPath`, `opencaptable.dar` — **not** `Nft` / `CantonPayments` / `OpenCapTableReports` on the root export |
+| [`@fairmint/daml-js`](https://www.npmjs.com/package/@fairmint/daml-js) | Other Fairmint DAML packages from `fairmint/daml` |
+
+`npm run verify-package` / `test:imports` enforce that the OCP root does not re-export those namespaces (use `@fairmint/daml-js`).
+
+## Build / multi-package
+
+Root [`multi-package.yaml`](https://github.com/fairmint/open-captable-protocol-daml/blob/main/multi-package.yaml) lists **`OpenCapTable-v34`** and **`Test`** only. Use `dpm build --all` from the repo root as before.
+
+## Docs
+
+Wiki pages for CantonPayments, Reports, equity certificate, etc. remain as **design/history**; **source paths** in those pages may point at the `fairmint/daml` repo, not this tree.

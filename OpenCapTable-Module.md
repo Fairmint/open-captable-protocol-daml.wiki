@@ -6,7 +6,7 @@ For shared coding guidelines that apply to all OCP DAML packages, see the [[Home
 
 **Current version**: `OpenCapTable-v34`
 
-Companion NFT packages (`NftApi-v01`, `NftReference-v01`) sit alongside the cap table; see [[Contract-Diagram]]. Old `OpenCapTableNft*` DARs under `dars/` are backup artifacts only (source removed; use `Nft*` packages).
+Companion NFT and other non-OCP packages are maintained in **`fairmint/daml`**; see [[Contract-Diagram]] and [[Home]] (`@fairmint/daml-js`). Old `OpenCapTableNft*` DARs under `dars/` are historical backup bytes only.
 
 ## Contract Architecture
 

@@ -23,7 +23,7 @@ This page indexes all Architecture Decision Records (ADRs) for the open-captable
 
 ## Tracked without a formal ADR page
 
-- **In-repo equity certificate DAML** — Packages `EquityCertificateShared` and `EquityCertificate` (sources under `EquityCertificateShared/`, `EquityCertificate-v01/`). No standalone ADR wiki page; layout and tests are documented on [[EquityCertificate-Module]].
+- **Equity certificate DAML** — Implemented per [[ADR-002-Stateful-Issuer]]-adjacent product needs; **sources** moved to `fairmint/daml` with [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216). Overview: [[EquityCertificate-Module]].
 
 ## Adding a New ADR
 

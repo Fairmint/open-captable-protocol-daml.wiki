@@ -11,9 +11,9 @@ if [ -d wiki/.git ]; then git -C wiki pull; else git clone https://github.com/fa
 ## Quick Commands
 
 ```bash
-npm run build && npm run test    # Verify changes before commit (build runs NFT core invariant check)
-npm run codegen                  # Generate JS bindings after DAML changes (merges packages into lib/)
-npm run verify-package           # After codegen: import resolution + Node load of merged lib (same as CI)
+npm run build && npm run test    # Verify changes before commit
+npm run codegen                  # OCP JS bindings + merged lib/ (see NPM section)
+npm run verify-package           # After codegen: same checks as CI (merged lib + import tests)
 
 # Deployment (after build/test pass)
 npm run upload-dar -- --package ocp --network devnet
@@ -48,21 +48,16 @@ export PATH="$HOME/.dpm/bin:$PATH"
 
 ## Repo Structure
 
-| Directory                           | Purpose                                     |
-| ----------------------------------- | ------------------------------------------- |
-| `OpenCapTable-v34/`                 | Core OCF contracts (current)                |
-| `OpenCapTableReports-v01/`          | Reports                                     |
-| `OpenCapTableProofOfOwnership-v01/` | Proof of ownership                          |
-| `NftApi-v01/`                       | `Nft` interface + shared NFT types (`Nft.Api.V1`) |
-| `NftReference-v01/`                 | Reference impl: registry, assets, metadata (`Nft.Reference.V1`) |
-| `EquityCertificateShared/`          | Shared equity certificate types and validation |
-| `EquityCertificate-v01/`            | Certificate + registry DAML (`EquityCertificate` package) |
-| `Shared/`                           | Shared helpers/types                        |
-| `CantonPayments/`                   | Payment streams                             |
-| `CouponMinter/`                     | Coupon minting contracts                    |
-| `Test/`                             | DAML Script tests (depends on packages above) |
-| `scripts/`                          | TypeScript deployment scripts               |
-| `dars/`                             | Backed-up DAR files for mainnet deployments |
+| Directory / item | Purpose |
+| ---------------- | ------- |
+| `OpenCapTable-v34/` | Core OCF contracts (source in this repo) |
+| `Test/` | DAML Script tests; `data-dependencies` → built `OpenCapTable-v34` DAR |
+| `scripts/` | TypeScript: codegen, deploy, verify, npm runtime |
+| `libs/splice/` | Git submodule (Splice DARs for OCP `data-dependencies`) |
+| `dars/` | Backed-up DAR bytes and `dars.lock` (includes historical / cross-package artifacts) |
+| `generated/`, `lib/` | Build/codegen output (gitignored where applicable) |
+
+**Other Fairmint DAML** (Shared, Reports, proof-of-ownership, NFT, CantonPayments, equity certificate, CouponMinter, …) is **not** in this tree; it lives in [`fairmint/daml`](https://github.com/fairmint/daml). Consumed on-chain and in TypeScript via **`@fairmint/daml-js`**, not from this package’s root export.
 
 ## Implementation Status
 
@@ -276,21 +271,19 @@ grep -r "data OcfYourType" OpenCapTable-v34/daml/
 
 ### Upgrade Script
 
+For **this** repo, the versioned OCP package folder is `OpenCapTable-vNN` (e.g. `OpenCapTable-v34`). The script matches the **base name** of that folder (e.g. `OpenCapTable` → `OpenCapTable-v34`).
+
 ```bash
 npm run upgrade-package -- --package OpenCapTable --type major
 ```
 
-This will:
-
-1. Rename folder (e.g., `OpenCapTable-v33/` → `OpenCapTable-v34/`)
-2. Update `daml.yaml` (name and version reset to `0.0.1`)
-3. Search/replace all references across the repo
+This renames the folder, resets `daml.yaml`, and search/replaces references. Other Fairmint packages are upgraded in **`fairmint/daml`**, not here.
 
 See [[Upgrade-Guide]] for full documentation.
 
 ### Release Process
 
-1. **Upgrade package**: `npm run upgrade-package -- --package <name> --type <major|minor>`
+1. **Upgrade OCP package (this repo)**: e.g. `npm run upgrade-package -- --package OpenCapTable --type <major|minor>` (or edit `daml.yaml` for a minor bump)
 2. **Make code changes**: Edit DAML files as needed
 3. **Build & test**: `npm run build && npm run test`
 4. **Document the release** on the wiki [[Releases]] page (see naming convention there)
@@ -303,7 +296,7 @@ See [[Upgrade-Guide]] for full documentation.
    npm run verify-dars
    ```
 
-**CantonPayments + Splice:** If mainnet upload fails with `NOT_VALID_UPGRADE_PACKAGE` across splice lineages, or you change `splice-amulet` in `daml.yaml`, read [[CantonPayments-Splice-Lineage-and-DAR-Upload]] before iterating. **Pins after [#214](https://github.com/Fairmint/open-captable-protocol-daml/pull/214) (2026-04-24):** Splice **0.5.18**, `splice-amulet` **0.1.16**, `Shared` **0.0.10**, `CantonPayments` **0.0.42** (see `libs/splice` and `daml.yaml`; [[Release-2026-04-24-splice-0-5-18-shared-cantonpayments-ci]]).
+**CantonPayments + Splice:** Upload/vetting playbooks in [[CantonPayments-Splice-Lineage-and-DAR-Upload]] and release [[Release-2026-04-24-splice-0-5-18-shared-cantonpayments-ci]] still apply to deployed packages; **CantonPayments DAML** is maintained in `fairmint/daml`, not in this repo.
 
 ## DAR File Backup System
 
@@ -323,7 +316,7 @@ See [[DAR-Backup]] for full documentation.
 
 The package `@fairmint/open-captable-protocol-daml-js` is automatically published to NPM when changes are merged to `main`.
 
-The published tarball includes one **merged `lib/`** directory (OCP, reports, CantonPayments, NFT packages, and bundled Splice/DA paths codegen needs). The root export exposes `Fairmint`, `Nft`, `CantonPayments`, `DA`, and `Splice`, plus **`OCP_TEMPLATES`**: stable aliases for `CapTable`, `IssuerAuthorization`, and `OcpFactory` `templateId` values (same as the nested `Fairmint.OpenCapTable.*` modules). Those fields are written into merged `lib/index` by `scripts/create-root-index.ts` during codegen; [#210](https://github.com/Fairmint/open-captable-protocol-daml/pull/210) fixed a regression where `OCP_TEMPLATES` was missing from the root index. Subpath imports use `package.json` `exports` (e.g. `@fairmint/open-captable-protocol-daml-js/lib/...`).
+The published tarball includes one **merged `lib/`** built from **OpenCapTable-v34** codegen: root exports **`Fairmint`**, **`DA`**, **`Splice`**, and **`OCP_TEMPLATES`** (stable `templateId`s for `CapTable`, `IssuerAuthorization`, `OcpFactory` from `scripts/create-root-index.ts`). It does **not** export `Nft`, `CantonPayments`, or `OpenCapTableReports` on the root — use **`@fairmint/daml-js`** for those packages. Subpath exports: `opencaptable.dar`, `openCapTableDarPath`, `ocp-factory-contract-id.json` (see root `package.json` `exports`).
 
 **OpenCapTable DAR (npm):** The package also publishes a **stable subpath** `@fairmint/open-captable-protocol-daml-js/opencaptable.dar`, resolved to `published-dars/OpenCapTable.dar` in the tarball. That file is produced at the end of `npm run codegen` (which copies the built DAR from `OpenCapTable-v34/.daml/dist/` after `npm run build`). It is gitignored locally; CI and `npm publish` run codegen so consumers always get the DAR matching the published JS.
 
@@ -343,9 +336,7 @@ For tests and local tooling, use **`resolveOpenCapTableDarPath()`** from the sam
 
 If the packaged DAR is missing and steps 3–4 do not yield a file, the thrown `Error` may set **`cause`** to the original packaged-DAR error (`Error` instances only), with a message that hints at env/sibling options.
 
-**CI:** `npm run verify-package` runs `verify-merged-lib`, which checks that `lib/openCapTableDarPath.js` exists and root `lib/index.js` does **not** export DAR path helpers (same invariant as `test:imports`: keep `fs` off the browser-facing entry).
-
-Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`) are built and tested in this monorepo but **are not** merged into that published `lib/`—`npm run codegen` only runs JS codegen for OCP, Shared, Reports, NFT API/Reference (then CantonPayments) before bundling.
+**CI:** `npm run verify-package` runs `verify-merged-lib` and `test:imports`: required `lib/` files, **no** `Nft` / `CantonPayments` on the root index, DAR helpers only on the `openCapTableDarPath` subpath, and `OCP_TEMPLATES` present.
 
 ### How It Works
 
@@ -399,14 +390,16 @@ See [[ADRs]] for the full ADR index.
 
 ## Related Repos
 
-| Repo                     | Purpose                                               | Docs                                                                     |
-| ------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------ |
-| `canton`                 | Trading infrastructure, ADRs, **party configuration** | `AGENTS.md`, `docs/contract-party-configuration.md`                      |
-| `canton-explorer`        | Next.js explorer UI                                   | `AGENTS.md`, [cantonops.fairmint.com](https://cantonops.fairmint.com/)   |
-| `canton-fairmint-sdk`    | Shared TypeScript utilities                           | `AGENTS.md`                                                              |
-| `canton-node-sdk`        | Low-level Canton client                               | `AGENTS.md`, [sdk.canton.fairmint.com](https://sdk.canton.fairmint.com/) |
-| `ocp-canton-sdk`         | High-level OCP TypeScript SDK                         | `AGENTS.md`, [ocp.canton.fairmint.com](https://ocp.canton.fairmint.com/) |
-| `ocp-equity-certificate` | See also (SDK/tooling); equity certificate DAML lives in this repo — [[EquityCertificate-Module]] | `AGENTS.md` |
+| Repo / package | Purpose | Docs / notes |
+| -------------- | ------- | ------------- |
+| **`fairmint/daml`** | Closed-source DAML monorepo (Shared, Reports, NFT, CantonPayments, equity certificate, …) | Companion to this repo after [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216) |
+| **`@fairmint/daml-js`** (npm) | Generated JS for `fairmint/daml` packages | Use for `Nft`, `CantonPayments`, reports, etc. — **not** from `@fairmint/open-captable-protocol-daml-js` root |
+| `canton` | Trading infrastructure, ADRs, **party configuration** | `AGENTS.md`, `docs/contract-party-configuration.md` |
+| `canton-explorer` | Next.js explorer UI | `AGENTS.md`, [cantonops.fairmint.com](https://cantonops.fairmint.com/) |
+| `canton-fairmint-sdk` | Shared TypeScript utilities | `AGENTS.md` |
+| `canton-node-sdk` | Low-level Canton client | `AGENTS.md`, [sdk.canton.fairmint.com](https://sdk.canton.fairmint.com/) |
+| `ocp-canton-sdk` | High-level OCP TypeScript SDK | `AGENTS.md`, [ocp.canton.fairmint.com](https://ocp.canton.fairmint.com/) |
+| `ocp-equity-certificate` | SDK/tooling around equity certificates | Equity certificate **DAML** is in `fairmint/daml`; overview [[EquityCertificate-Module]] |
 
 ## Living Document
 

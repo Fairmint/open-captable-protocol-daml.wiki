@@ -12,6 +12,7 @@ YYYY.MM.DD-title.md
 
 | Date | Title | Networks |
 |------|-------|----------|
+| 2026-05-04 | [[Release-2026-05-04-daml-extraction-fairmint-daml]] | n/a (repo layout; use `@fairmint/daml-js` for non-OCP JS) |
 | 2026-04-24 | [[Release-2026-04-24-splice-0-5-18-shared-cantonpayments-ci]] | mainnet (CantonPayments 0.0.42; see `dars.lock` for all artifacts) |
 | 2026-04-07 | [[Release-2026-04-07-nft-packages-ocp-factory-artifact]] | devnet, mainnet |
 | 2026-03-05 | [[Release-2026-03-05-ocp-v32-pps-based-conversion-rename]] | devnet, mainnet |

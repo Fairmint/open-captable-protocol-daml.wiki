@@ -24,6 +24,7 @@
 * [Testing](Testing)
 * [DAR backup](DAR-Backup)
 * [Releases](Releases)
+  * [Release 2026-05-04 — DAML extraction / fairmint/daml](Release-2026-05-04-daml-extraction-fairmint-daml)
   * [Release 2026-04-24 — Splice 0.5.18 / shared CantonPayments CI](Release-2026-04-24-splice-0-5-18-shared-cantonpayments-ci)
   * [Release 2026-04-07 — nft packages / OCP factory](Release-2026-04-07-nft-packages-ocp-factory-artifact)
   * [Release 2026-03-05 — OCP v32 PPS conversion rename](Release-2026-03-05-ocp-v32-pps-based-conversion-rename)

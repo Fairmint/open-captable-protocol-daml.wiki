@@ -2,31 +2,16 @@
 
 Soulbound-style equity certificate DAML alongside OCP. **Not** part of the `OcpFactory` → `CapTable` chain; see [[Contract-Diagram]].
 
-## Packages
+## Where the DAML lives
 
-| Folder | `daml.yaml` name | Role |
-|--------|------------------|------|
-| `EquityCertificateShared/` | `EquityCertificateShared` | Shared types and validation |
-| `EquityCertificate-v01/` | `EquityCertificate` | Certificate templates + registry (depends on shared + NFT DARs) |
+After [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216), **`EquityCertificateShared`** and **`EquityCertificate`** sources are in **[`fairmint/daml`](https://github.com/fairmint/daml)** (not in `open-captable-protocol-daml`). Use **`@fairmint/daml-js`** for generated TypeScript.
 
-Build order and membership: root [`multi-package.yaml`](https://github.com/fairmint/open-captable-protocol-daml/blob/main/multi-package.yaml).
-
-## Layout
-
-```
-EquityCertificateShared/daml/Fairmint/EquityCertificate/
-├── Types.daml
-└── Shared/Validation.daml
-
-EquityCertificate-v01/daml/Fairmint/EquityCertificate/
-├── Certificate.daml
-└── CertificateRegistry.daml
-```
+This repo’s **`multi-package.yaml`** only lists OpenCapTable + Test.
 
 ## Tests
 
-`Test/` data-dependencies include both equity DARs; scripts under `Test/daml/Fairmint/EquityCertificate/` (e.g. `TestCertificate.daml`, `TestHelpers.daml`).
+Any equity-certificate DAML Script tests that depend on those packages consume **built DARs** (from `fairmint/daml` or published artifacts), not in-repo folders here.
 
 ## Repo-wide notes
 
-Shared DAML standards: [[Home]]. OCP/NFT context: [[OpenCapTable-Module]], [[Contract-Diagram]].
+Shared DAML standards: [[Home]]. OCP factory chain: [[OpenCapTable-Module]], [[Contract-Diagram]].
