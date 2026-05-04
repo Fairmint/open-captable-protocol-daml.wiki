@@ -73,7 +73,7 @@ scripts/codegen/
 
 The **CapTable / OcpFactory** diagram above lives entirely in **`OpenCapTable-v34`** in this repo.
 
-NFT (`Nft.Api.V1`, `Nft.Reference.V1`), equity certificate (`EquityCertificateShared`, `EquityCertificate`), CantonPayments, Reports, etc. are implemented in **[`fairmint/daml`](https://github.com/fairmint/daml)** (see [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216)). Historical DARs under `dars/` may include older layouts.
+NFT (`Nft.Api.V1`, `Nft.Reference.V1`), equity certificate (`EquityCertificateShared`, `EquityCertificate`), CantonPayments, Reports, etc. are implemented in **[`fairmint/daml`](https://github.com/fairmint/daml)** (see [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216)). This repo’s `dars/` tree holds **OpenCapTable-v34** backups only ([#217](https://github.com/Fairmint/open-captable-protocol-daml/pull/217)); use **`fairmint/daml`** for other package DARs and history.
 
 Use **`@fairmint/daml-js`** for generated JS from those packages; **`@fairmint/open-captable-protocol-daml-js`** publishes OpenCapTable + bundled Splice/DA helpers only — see [[Home]] (NPM). Product-specific write-ups (equity certificate UI/SDK, CantonPayments, etc.) live with their respective repositories, not this OCP-only wiki.
 

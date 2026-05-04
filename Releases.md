@@ -12,7 +12,7 @@ YYYY.MM.DD-title.md
 
 | Date | Title | Networks |
 |------|-------|----------|
-| 2026-05-04 | [[Release-2026-05-04-daml-extraction-fairmint-daml]] | n/a (repo split; use `@fairmint/daml-js` for non-OCP JS) |
+| 2026-05-04 | [[Release-2026-05-04-daml-extraction-fairmint-daml]] | n/a (repo split #216; OCP-only `dars/` / lockfile #217; `@fairmint/daml-js` for non-OCP JS) |
 | 2026-03-05 | [[Release-2026-03-05-ocp-v32-pps-based-conversion-rename]] | devnet, mainnet |
 | 2026-02-17 | [[Release-2026-02-17-ocp-v31-archive-captable]] | devnet |
 | 2026-02-12 | [[Release-2026-02-12-ocp-v31-vesting-zero-portion]] | devnet, mainnet |

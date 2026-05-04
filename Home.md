@@ -54,7 +54,7 @@ export PATH="$HOME/.dpm/bin:$PATH"
 | `Test/` | DAML Script tests; `data-dependencies` → built `OpenCapTable-v34` DAR |
 | `scripts/` | TypeScript: codegen, deploy, verify, npm runtime |
 | `libs/splice/` | Git submodule (Splice DARs for OCP `data-dependencies`) |
-| `dars/` | Backed-up DAR bytes and `dars.lock` (includes historical / cross-package artifacts) |
+| `dars/` | OpenCapTable DAR backups and `dars.lock` (OCP only; see [[DAR-Backup]]) |
 | `generated/`, `lib/` | Build/codegen output (gitignored where applicable) |
 
 **Other Fairmint DAML** (Shared, Reports, proof-of-ownership, NFT, CantonPayments, equity certificate, CouponMinter, …) is **not** in this tree; it lives in [`fairmint/daml`](https://github.com/fairmint/daml). Consumed on-chain and in TypeScript via **`@fairmint/daml-js`**, not from this package’s root export.

@@ -24,3 +24,9 @@ Root [`multi-package.yaml`](https://github.com/fairmint/open-captable-protocol-d
 ## Docs
 
 This **public** wiki is **OCP-only**. Pages that documented CantonPayments, NFT, Reports, equity certificate, CouponMinter, proof-of-ownership, and similar packages **were removed** from this wiki; maintain that material in **[`fairmint/daml`](https://github.com/fairmint/daml)** (and consumer repos) instead of duplicating it here.
+
+## DAR backups (PR #217)
+
+Checked-in **`dars/`** and **`dars.lock`** now track **only `OpenCapTable-v34`** (current line). Older OCP snapshots and packages moved to **`fairmint/daml`** were removed from this tree. See [[DAR-Backup]].
+
+**NPM types:** `ocp-factory-contract-id.json` TypeScript declarations ship as **`generated/ocp-factory-contract-id.json.d.ts`** (tracked; `package.json` `exports` / `typesVersions` point there).

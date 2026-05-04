@@ -1,10 +1,10 @@
 # DAR File Backup System
 
-The repo `dars/` tree preserves versioned DAR (DAML Archive) files that have been uploaded to mainnet/devnet. Since DAML builds are only deterministic when using the exact same compiler version, we store the exact bytes of published packages here.
+The repo `dars/` tree preserves versioned DAR (DAML Archive) files for **OpenCapTable** uploads. Since DAML builds are only deterministic when using the exact same compiler version, we store the exact bytes of published packages here.
 
-Artifacts for packages **maintained in [`fairmint/daml`](https://github.com/fairmint/daml)** (Reports, CantonPayments, NFT, …) may appear alongside **`OpenCapTable-v34`** backups — this repo no longer contains those DAML sources after [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216).
+As of [#217](https://github.com/Fairmint/open-captable-protocol-daml/pull/217), **`dars/` and `dars.lock` keep only `OpenCapTable-vNN` backups** (currently **v34**). Older OCP DARs and packages maintained in [`fairmint/daml`](https://github.com/fairmint/daml) are **not** backed up in this tree—use that repo (and its lockfiles / release process) for those artifacts. [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216) moved non-OCP sources out of this repo; [#217](https://github.com/Fairmint/open-captable-protocol-daml/pull/217) aligns checked-in backups with the OCP-only layout.
 
-**Not the same as the npm DAR:** The published JS package `@fairmint/open-captable-protocol-daml-js` also ships a copy of the current OpenCapTable DAR under a stable export path (`opencaptable.dar` → `published-dars/OpenCapTable.dar`; see the **NPM Publishing** section on [[Home]], including `getOpenCapTableDarPath()` / **`resolveOpenCapTableDarPath()`**, env var **`OPEN_CAP_TABLE_DAR_PATH`**, and sibling overrides). That artifact is for **downstream tooling** tied to the npm release, while `dars/` is the **canonical backup** of deployed package/version pairs for verification and rollback.
+**Not the same as the npm DAR:** The published JS package `@fairmint/open-captable-protocol-daml-js` also ships a copy of the current OpenCapTable DAR under a stable export path (`opencaptable.dar` → `published-dars/OpenCapTable.dar`; see the **NPM Publishing** section on [[Home]], including `getOpenCapTableDarPath()` / **`resolveOpenCapTableDarPath()`**, env var **`OPEN_CAP_TABLE_DAR_PATH`**, and sibling overrides). That artifact is for **downstream tooling** tied to the npm release, while `dars/` is the **canonical backup** of deployed **OpenCapTable** package/version pairs for verification and rollback.
 
 ## Why We Need This
 
@@ -18,15 +18,9 @@ Artifacts for packages **maintained in [`fairmint/daml`](https://github.com/fair
 dars/
 ├── README.md                          # Human overview (see also this wiki page)
 ├── dars.lock                          # Hash manifest for CI verification
-├── OpenCapTable-v34/
-│   └── 0.0.1/
-│       └── OpenCapTable-v34.dar       # Example: current core package backup path
-├── OpenCapTableReports-v01/
-│   └── 0.0.2/
-│       └── OpenCapTableReports-v01.dar
-└── CantonPayments/
-    └── 0.0.30/
-        └── CantonPayments.dar
+└── OpenCapTable-v34/
+    └── 0.0.1/
+        └── OpenCapTable-v34.dar       # Current OpenCapTable backup path
 ```
 
 ## Using the Backup System
@@ -71,7 +65,7 @@ The `dars.lock` file contains SHA256 hashes and metadata for all backed-up DARs:
     "OpenCapTable-v34/0.0.1/OpenCapTable-v34.dar": {
       "sha256": "abc123...",
       "size": 12345,
-      "sdkVersion": "3.3.0-snapshot.20250603.0",
+      "sdkVersion": "3.4.10",
       "uploadedAt": "2026-01-09T12:00:00Z",
       "networks": ["mainnet", "devnet"]
     }

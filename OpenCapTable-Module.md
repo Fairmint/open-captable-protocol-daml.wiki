@@ -6,7 +6,7 @@ For shared coding guidelines that apply to all OCP DAML packages, see the [[Home
 
 **Current version**: `OpenCapTable-v34`
 
-Companion NFT and other non-OCP packages are maintained in **`fairmint/daml`**; see [[Contract-Diagram]] and [[Home]] (`@fairmint/daml-js`). Old `OpenCapTableNft*` DARs under `dars/` are historical backup bytes only.
+Companion NFT and other non-OCP packages are maintained in **`fairmint/daml`**; see [[Contract-Diagram]] and [[Home]] (`@fairmint/daml-js`). **`dars/`** in this repo backs up **OpenCapTable** DARs only ([#217](https://github.com/Fairmint/open-captable-protocol-daml/pull/217)); non-OCP DAR history lives with **`fairmint/daml`**.
 
 ## Contract Architecture
 
