@@ -396,6 +396,10 @@ ADRs for CouponMinter, CantonPayments, Reports, proof-of-ownership, and other pa
 
 See [[ADRs]] for the full ADR index.
 
+## License
+
+The [main repository](https://github.com/fairmint/open-captable-protocol-daml) and the npm package **`@fairmint/open-captable-protocol-daml-js`** are distributed under **GNU General Public License v3.0 only** (SPDX `GPL-3.0-only`). See [`LICENSE`](https://github.com/fairmint/open-captable-protocol-daml/blob/main/LICENSE) in the repo root.
+
 ## Related Repos
 
 | Repo / package | Purpose | Docs / notes |
