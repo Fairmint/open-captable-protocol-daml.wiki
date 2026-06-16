@@ -54,8 +54,7 @@ npm run verify-dars
 
 ## Follow-up Task
 
-- Centralize OpenCapTable version source-of-truth so `daml.yaml`, package metadata, and script-generated package references are derived from one canonical definition.
-- Target scope: `scripts/create-root-index.ts`, `scripts/create-package-index.ts`, `scripts/bundle-dependencies.ts`, and package version declarations.
+- [x] Centralize OpenCapTable version source-of-truth: `scripts/packages.ts` reads versions from each package’s `daml.yaml` at build time (package metadata and script-generated references derive from that).
 
 ---
 

@@ -7,7 +7,7 @@ This repository contains the OpenCapTable DAML package and npm bindings. Release
 ## Clone This Wiki
 
 ```bash
-if [ -d wiki/.git ]; then git -C wiki pull; else git clone https://github.com/Fairmint/open-captable-protocol-daml.wiki.git wiki; fi
+if [ -d wiki/.git ]; then git -C wiki pull; else git clone https://github.com/fairmint/open-captable-protocol-daml.wiki.git wiki; fi
 ```
 
 ## Quick Commands
@@ -329,7 +329,7 @@ The package `@fairmint/open-captable-protocol-daml-js` is published to the publi
 
 The published tarball includes one **merged `lib/`** tree built from **OpenCapTable (v34)** codegen plus bundled **DA** and **Splice** modules required at runtime. The **root** export exposes `Fairmint` (including `Fairmint.OpenCapTable.*`), **`DA`**, **`Splice`**, and **`OCP_TEMPLATES`** — stable aliases for `CapTable`, `IssuerAuthorization`, and `OcpFactory` `templateId` values (written by `scripts/create-root-index.ts`; [#210](https://github.com/Fairmint/open-captable-protocol-daml/pull/210) fixed a regression where `OCP_TEMPLATES` was missing from the root index). It does **not** export `Nft`, `CantonPayments`, or `OpenCapTableReports` on the root — use **`@fairmint/daml-js`** for those packages. Subpath exports include `opencaptable.dar`, `openCapTableDarPath`, and `ocp-factory-contract-id.json` (see root `package.json` `exports`).
 
-**Other packages:** JS bindings for Reports, NFT, CantonPayments, and related Fairmint DAML are published from **[fairmint/daml](https://github.com/Fairmint/daml)** (`@fairmint/daml-js`), not this repo.
+**Other packages:** JS bindings for Reports, NFT, CantonPayments, and related Fairmint DAML are published from **[fairmint/daml](https://github.com/fairmint/daml)** (`@fairmint/daml-js`), not this repo.
 
 **OpenCapTable DAR (npm):** The package also publishes a **stable subpath** `@fairmint/open-captable-protocol-daml-js/opencaptable.dar`, resolved to `published-dars/OpenCapTable.dar` in the tarball. That file is produced at the end of `npm run codegen` (which copies the built DAR from `OpenCapTable-v34/.daml/dist/` after `npm run build`). It is gitignored locally; CI and `npm publish` run codegen so consumers get the DAR matching the published JS.
 
@@ -366,7 +366,7 @@ Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`)
 Two version numbers are intentional and independent:
 
 - **DAML package version** (`OpenCapTable-v34/daml.yaml`, e.g. `0.0.1`) — source of truth for on-chain package identity; the package-scoped release tag suffix must match this. `scripts/packages.ts` reads `daml.yaml` at build time.
-- **npm package version** (root `package.json`, e.g. `0.3.x`) — tracks the published JS tarball; bump manually before tagging when a new npm publication is expected. Latest published: **0.3.2**.
+- **npm package version** (root `package.json`, e.g. `0.3.x`) — tracks the published JS tarball; bump manually before tagging when a new npm publication is expected. Latest published on npm: **0.3.4** (root `package.json` may lag until the next release bump).
 
 ### Manual Release (Local)
 
@@ -404,7 +404,7 @@ The [main repository](https://github.com/Fairmint/open-captable-protocol-daml) a
 
 | Repo / package | Purpose | Docs / notes |
 | -------------- | ------- | ------------- |
-| **`fairmint/daml`** | Additional Fairmint DAML packages (Shared, Reports, NFT, CantonPayments, equity certificate, …) | [Fairmint/daml](https://github.com/Fairmint/daml) — companion after [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216) |
+| **`fairmint/daml`** | Additional Fairmint DAML packages (Shared, Reports, NFT, CantonPayments, equity certificate, …) | [fairmint/daml](https://github.com/fairmint/daml) — companion after [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216) |
 | **`@fairmint/daml-js`** (npm) | Generated JS for `fairmint/daml` packages | Use for `Nft`, `CantonPayments`, reports, etc. — **not** from `@fairmint/open-captable-protocol-daml-js` root |
 | `canton` | Trading infrastructure, ADRs, **party configuration** | `AGENTS.md`, `docs/contract-party-configuration.md` |
 | `canton-explorer` | Next.js explorer UI | `AGENTS.md`, [cantonops.fairmint.com](https://cantonops.fairmint.com/) |

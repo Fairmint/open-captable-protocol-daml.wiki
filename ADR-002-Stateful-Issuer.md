@@ -18,9 +18,9 @@ Introduce a new **CapTable** contract that:
 
 ## Context
 
-### Current Design Problems
+### Previous Design Problems (pre–CapTable)
 
-The existing implementation uses an event-sourcing pattern where the `Issuer` contract acts as a factory with ~40+ nonconsuming choices. This creates several problems:
+The prior implementation used an event-sourcing pattern where the `Issuer` contract acted as a factory with ~40+ nonconsuming choices. That design created several problems:
 
 | Problem | Impact |
 |---------|--------|

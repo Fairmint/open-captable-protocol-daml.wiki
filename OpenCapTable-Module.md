@@ -95,5 +95,5 @@ For every `Optional Text` field, validate with `validateOptionalText` in the rec
 
 ## Usage Guidance
 
-- **CapTable authority**: The `CapTable` contract is the authority for all OCF objects (per [[ADR-002-Stateful-Issuer]]). `Issuer` is a plain OCF object stored in the CapTable maps, not a factory or entry point.
+- **CapTable authority**: The `CapTable` contract is the authority for all OCF objects (per [[ADR-002-Stateful-Issuer]]). `Issuer` is a plain OCF object held as a single `ContractId Issuer` on `CapTable` (edit-only; not in the id→ContractId maps), not a factory or entry point.
 - **Edits**: Use `UpdateCapTable` batch operations — archive the old contract and create the replacement in a single atomic transaction via the generated edit choices, not ad-hoc `ArchiveByIssuer` calls.
