@@ -316,13 +316,20 @@ The package `@fairmint/open-captable-protocol-daml-js` is published to the publi
 | Workflow | Trigger | What it does |
 | -------- | ------- | ------------ |
 | **`release.yml`** (canonical) | Push package-scoped tag or manual `workflow_dispatch` | Build, DAR backup, lint/test, upload DAR (devnet + mainnet), create missing factories, `npm publish`, commit artifacts to `main` |
-| **`publish.yml`** (legacy) | Every push to `main` | `prepare-release`, `npm publish`, `v$VERSION` git tag — **npm only**; does **not** upload DARs or create factories |
+| **`publish.yml`** (legacy) | Every push to `main` | Auto patch bump, `prepare-release`, `npm publish`, `v$VERSION` git tag — **npm only**; does **not** upload DARs or create factories |
+
+**npm auth:** `release.yml` uses the `NPM_TOKEN` secret; `publish.yml` uses npm **trusted publishing** (GitHub Actions OIDC, no `NPM_TOKEN`). New releases should use package-scoped tags and `release.yml` only; `publish.yml` remains for backward compatibility on main merges.
+
+**CI workflows:**
+
+| Workflow | Trigger | What it does |
+| -------- | ------- | ------------ |
+| **`ci.yml`** | Every push | Build, lint/format (with auto-fix), DAML lint, upgrade-compat check, codegen, verify-package, tests |
+| **`check-dars.yml`** | Changes under `dars/` | Verifies backed-up DAR integrity (`npm run verify-dars`) |
 
 The published tarball includes one **merged `lib/`** tree built from **OpenCapTable (v34)** codegen plus bundled **DA** and **Splice** modules required at runtime. The **root** export exposes `Fairmint` (including `Fairmint.OpenCapTable.*`), **`DA`**, **`Splice`**, and **`OCP_TEMPLATES`** — stable aliases for `CapTable`, `IssuerAuthorization`, and `OcpFactory` `templateId` values (written by `scripts/create-root-index.ts`; [#210](https://github.com/Fairmint/open-captable-protocol-daml/pull/210) fixed a regression where `OCP_TEMPLATES` was missing from the root index). It does **not** export `Nft`, `CantonPayments`, or `OpenCapTableReports` on the root — use **`@fairmint/daml-js`** for those packages. Subpath exports include `opencaptable.dar`, `openCapTableDarPath`, and `ocp-factory-contract-id.json` (see root `package.json` `exports`).
 
-
-
-**Not in this package:** JavaScript bindings for other DAML packages built in this monorepo (e.g. reports, NFT API, CantonPayments) are published from **[Fairmint/daml](https://github.com/Fairmint/daml)**. Use that repository and its npm packages when you need those modules.
+**Other packages:** JS bindings for Reports, NFT, CantonPayments, and related Fairmint DAML are published from **[fairmint/daml](https://github.com/Fairmint/daml)** (`@fairmint/daml-js`), not this repo.
 
 **OpenCapTable DAR (npm):** The package also publishes a **stable subpath** `@fairmint/open-captable-protocol-daml-js/opencaptable.dar`, resolved to `published-dars/OpenCapTable.dar` in the tarball. That file is produced at the end of `npm run codegen` (which copies the built DAR from `OpenCapTable-v34/.daml/dist/` after `npm run build`). It is gitignored locally; CI and `npm publish` run codegen so consumers get the DAR matching the published JS.
 
@@ -344,9 +351,7 @@ If the packaged DAR is missing and steps 3–4 do not yield a file, the thrown `
 
 **CI:** `npm run verify-package` runs `verify-merged-lib` and `test:imports`: required `lib/` files, **no** `Nft` / `CantonPayments` on the root index, DAR helpers only on the `openCapTableDarPath` subpath, `OCP_TEMPLATES` present, and (`verify-merged-lib` + `test:imports`) keep `fs` off the browser-facing root entry.
 
-Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`) are **not** built in this monorepo (moved to **`fairmint/daml`** in [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216)) and are **not** part of the **`@fairmint/open-captable-protocol-daml-js`** merged root export. Use **[Fairmint/daml](https://github.com/Fairmint/daml)** and **`@fairmint/daml-js`** for those packages.
-
-
+Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`) live in **`fairmint/daml`** ([#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216)) and are **not** part of the **`@fairmint/open-captable-protocol-daml-js`** root export — use **`@fairmint/daml-js`**.
 
 ### How It Works
 

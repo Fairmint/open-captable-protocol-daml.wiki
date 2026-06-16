@@ -1,5 +1,7 @@
 # Release: OCP v31 Patch 0.0.3 (VestingTerms schema alignment)
 
+> **Historical** — current package: **OpenCapTable-v34**
+
 **Date**: 2026-02-12
 **Author**: NC
 **Networks**: devnet, mainnet

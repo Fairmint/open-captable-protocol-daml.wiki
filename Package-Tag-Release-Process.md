@@ -32,7 +32,7 @@ Matches `release.yml`:
 
 1. **Checkout** tag (or `workflow_dispatch` input), with LFS and submodules.
 2. **Parse tag** — `scripts/parse-release-tag.ts` → package key, source dir, version.
-3. **Validate** release secrets (Canton OAuth + `NPM_TOKEN`).
+3. **Validate** release secrets (Canton OAuth + `NPM_TOKEN` for npm publish).
 4. **Validate npm version** — root `package.json` version must **not** already exist on npm.
 5. **Validate tag at `origin/main`** — release tag commit must equal current `origin/main` (refuses stale tags).
 6. **Build and validate:**
@@ -63,9 +63,18 @@ When changed, the workflow commits:
 - `package.json`
 - `CHANGELOG.md`
 
-Commit message: `chore: record release artifacts for <tag> [skip ci]`.
+Commit message: `chore: record release artifacts for ${RELEASE_TAG} [skip ci]`.
+
+## npm authentication
+
+| Workflow | Auth | Notes |
+| -------- | ---- | ----- |
+| **`release.yml`** (canonical) | `NPM_TOKEN` secret + `id-token: write` | Validates `NODE_AUTH_TOKEN` from `NPM_TOKEN` before publish |
+| **`publish.yml`** (legacy) | npm **trusted publishing** via GitHub Actions OIDC | No `NPM_TOKEN`; requires `id-token: write` and a trusted publisher configured on npmjs.com for this repo |
 
 ## Required GitHub secrets
+
+Applies to **`release.yml` only** (Canton upload + npm publish). `publish.yml` does not use these npm/Canton release secrets.
 
 ```text
 CANTON_DEVNET_INTELLECT_LEDGER_JSON_API_CLIENT_SECRET
@@ -95,6 +104,7 @@ After the workflow: confirm `dars/dars.lock`, any new `dars/` rows, and `generat
 | - | ------------- | ------------- |
 | **Status** | Canonical production path | Legacy |
 | **Trigger** | Package-scoped tag or manual dispatch | Every `main` push |
+| **npm auth** | `NPM_TOKEN` + OIDC (`id-token: write`) | Trusted publishing (OIDC only; no `NPM_TOKEN`) |
 | **DAR upload** | Yes (devnet + mainnet) | No |
 | **Factory creation** | Yes | No |
 | **npm publish** | Yes | Yes (`prepare-release` + publish) |
