@@ -96,4 +96,4 @@ For every `Optional Text` field, validate with `validateOptionalText` in the rec
 ## Usage Guidance
 
 - **Issuer Management**: The Issuer object is the primary object for managing the cap table.
-- **Edits**: When an object needs to be edited, the original contract(s) should be archived with `ArchiveByIssuer` choice and then a new contract should be created with the new data. Ideally both commands are bundled into a single transaction so that the edit is atomic.
+- **Edits**: Use `UpdateCapTable` batch operations (per [[ADR-002-Stateful-Issuer]]) — archive the old contract and create the replacement in a single atomic transaction via the generated edit choices, not ad-hoc `ArchiveByIssuer` calls.

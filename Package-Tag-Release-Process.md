@@ -1,35 +1,71 @@
 # Package Tag Release Process
 
-This repository contains the OpenCapTable DAML package and npm bindings. Releases use package-scoped tags, for example:
+Canonical runbook for production releases of OpenCapTable and the `@fairmint/open-captable-protocol-daml-js` npm package.
+
+## Tag format
 
 ```text
 OpenCapTable-v34-v0.0.2
 ```
 
-The last `-v<semver>` segment must match `OpenCapTable-v34/daml.yaml`. The package prefix must be a configured package from `scripts/packages.ts`; today that is `ocp` / `OpenCapTable-v34`.
+- Prefix: configured package from `scripts/packages.ts` (`ocp` → `OpenCapTable-v34` today).
+- Suffix `-v<semver>` must match `OpenCapTable-v34/daml.yaml`.
+- Root `package.json` version must be bumped **before** tagging when a new npm publication is expected.
 
-## Automated Release
+## Triggers
 
-Pushing a matching tag runs `.github/workflows/release.yml`.
+- **Push tag** matching `OpenCapTable-v*-v*` → runs `.github/workflows/release.yml`.
+- **Manual:** GitHub Actions → **Package Tag Release** → **Run workflow** → set `release_tag` (e.g. `OpenCapTable-v34-v0.0.2`).
 
-The workflow:
+Concurrency is per tag; overlapping runs for the same tag are serialized.
 
-1. Parses the tag with `scripts/parse-release-tag.ts`.
-2. Fails early if the release tag is not the current `origin/main` commit.
-3. Fails early if the current root `package.json` version is already published to npm.
-4. Builds the package, backs up the current DAR, and runs the same lint, codegen, package, and DAML test checks used by CI.
-5. Uploads the DAR to devnet and mainnet with `npm run upload-dar`.
-6. Detects which networks (devnet/mainnet) already have factories for the current DAR package ID.
-7. Creates factories on networks where they are missing with `scripts/create-ocp-factory.ts`.
-8. Verifies `dars/dars.lock`.
-9. Prepares npm package artifacts and publishes the npm package.
-10. Commits changed release artifacts back to `main` when the tag still points at the current `origin/main`.
+## Toolchain (CI)
 
-The tag version is the DAML package version from `OpenCapTable-v34/daml.yaml`. The npm version is the root `package.json` version and must be bumped before tagging when a new npm publication is expected.
+Matches `release.yml`:
 
-## Required GitHub Secrets
+- Node **20**, npm **11.10.0**
+- Java **23** (Temurin)
+- DAML SDK via **dpm** (version from package `daml.yaml`)
+- **Git LFS** (checkout + `git lfs pull`)
 
-The workflow uses the committed public Canton topology in `scripts/config/cantonPublic.ts`. Secrets only need to provide OAuth client secrets for the providers:
+## Workflow steps
+
+1. **Checkout** tag (or `workflow_dispatch` input), with LFS and submodules.
+2. **Parse tag** — `scripts/parse-release-tag.ts` → package key, source dir, version.
+3. **Validate** release secrets (Canton OAuth + `NPM_TOKEN`).
+4. **Validate npm version** — root `package.json` version must **not** already exist on npm.
+5. **Validate tag at `origin/main`** — release tag commit must equal current `origin/main` (refuses stale tags).
+6. **Build and validate:**
+   - `npm run build`
+   - `npm run backup-dar -- --package <key> --version <version>`
+   - `npm run lint`
+   - `npm run format`
+   - `npm run lint:daml`
+   - `npm run check-upgrade-compat`
+   - `npm run codegen`
+   - `npm run verify-package`
+   - `npm run test`
+7. **Upload DAR** — devnet, then mainnet (`npm run upload-dar`).
+8. **Detect factory state** — `scripts/detect-factory-need.ts` (reads `generated/ocp-factory-contract-id.json`).
+9. **Create missing factories** — `scripts/create-ocp-factory.ts` per network that lacks a factory for the current DAR package ID.
+10. **Verify DAR backups** — `npm run verify-dars`.
+11. **Prepare npm artifacts** — `npm run package:manifest`.
+12. **Publish npm** — `npm publish`.
+13. **Commit artifacts to `main`** — `[skip ci]` commit when `origin/main` is still the tag commit.
+
+## Artifacts committed back to `main`
+
+When changed, the workflow commits:
+
+- `dars/` (and `dars.lock` via backup step)
+- `generated/ocp-factory-contract-id.json` (+ `.d.ts`)
+- `generated/npm-manifest.txt`
+- `package.json`
+- `CHANGELOG.md`
+
+Commit message: `chore: record release artifacts for <tag> [skip ci]`.
+
+## Required GitHub secrets
 
 ```text
 CANTON_DEVNET_INTELLECT_LEDGER_JSON_API_CLIENT_SECRET
@@ -39,17 +75,30 @@ CANTON_MAINNET_5N_LEDGER_JSON_API_CLIENT_SECRET
 NPM_TOKEN
 ```
 
-The older generic names `DEVNET_AUTH_TOKEN` and `MAINNET_AUTH_TOKEN` are not enough for this repo's current client configuration because the upload script targets both Intellect and 5n provider clients.
+Topology is committed in `scripts/config/cantonPublic.ts`; secrets supply OAuth client secrets only. Generic `DEVNET_AUTH_TOKEN` / `MAINNET_AUTH_TOKEN` are **not** sufficient (upload targets both Intellect and 5n).
 
-## Manual Checks
+## Pre-release checklist (local)
 
-Before pushing a release tag, use Node.js 20, matching `.github/workflows/release.yml`, when running these checks locally.
+Use Node 20 when running locally:
 
 ```bash
 node --version
 npx tsx scripts/parse-release-tag.ts OpenCapTable-v34-v0.0.2
-npm run build
-npm run test
+npm run build && npm run test
 ```
 
-After a workflow run, confirm that `dars/dars.lock`, any new `dars/` artifact, and `generated/ocp-factory-contract-id.json` were committed when they changed.
+After the workflow: confirm `dars/dars.lock`, any new `dars/` rows, and `generated/ocp-factory-contract-id.json` were committed when expected.
+
+## Relationship to `publish.yml`
+
+| | `release.yml` | `publish.yml` |
+| - | ------------- | ------------- |
+| **Status** | Canonical production path | Legacy |
+| **Trigger** | Package-scoped tag or manual dispatch | Every `main` push |
+| **DAR upload** | Yes (devnet + mainnet) | No |
+| **Factory creation** | Yes | No |
+| **npm publish** | Yes | Yes (`prepare-release` + publish) |
+| **Git tag** | You push the package-scoped tag | Creates `v$VERSION` on main merge |
+| **Artifacts to `main`** | Commits DARs, factory JSON, manifest, etc. | No |
+
+New releases should use **package-scoped tags** and `release.yml` only. `publish.yml` remains for backward compatibility but does not deploy on-chain.

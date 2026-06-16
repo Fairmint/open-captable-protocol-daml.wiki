@@ -42,6 +42,7 @@ npm run upgrade-package -- --package OpenCapTable --type minor
 1. Run the upgrade script (or edit `daml.yaml` for a one-off patch).
 2. `git diff` / review.
 3. `npm run build && npm run test` (and `npm run codegen` / `npm run verify-package` if you publish JS).
+4. If an npm publish is needed: bump the root `package.json` version, merge to `main`, then push a package-scoped release tag per [[Package-Tag-Release-Process]] (e.g. `OpenCapTable-v34-v0.0.2`).
 
 ### Script details
 

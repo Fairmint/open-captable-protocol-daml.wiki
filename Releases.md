@@ -7,8 +7,12 @@ Operational release steps live in [[Package-Tag-Release-Process]].
 ## Release file naming
 
 ```
-YYYY.MM.DD-title.md
+YYYY-MM-DD-title.md
 ```
+
+## Current package
+
+**OpenCapTable-v34** (`0.0.1` in `daml.yaml`) is the active OCP package. Production releases use package-scoped tags and automated `release.yml` ([ENG-467](https://github.com/fairmint/open-captable-protocol-daml/pull/223) / [[Package-Tag-Release-Process]]). No separate release note page is required until a tagged production release ships.
 
 ## All releases (this wiki)
 

@@ -289,7 +289,7 @@ Document human-facing release notes on the wiki [[Releases]] page using the nami
 
 **Other packages:** Upload, vetting, and Splice lineages for CantonPayments and related DAML are documented and operated from **[`fairmint/daml`](https://github.com/fairmint/daml)** — not this repository.
 
-**CantonPayments + Splice:** If mainnet upload fails with `NOT_VALID_UPGRADE_PACKAGE` across splice lineages, or you change `splice-amulet` in `daml.yaml`, read [[CantonPayments-Splice-Lineage-and-DAR-Upload]] before iterating.
+**CantonPayments + Splice:** If mainnet upload fails with `NOT_VALID_UPGRADE_PACKAGE` across splice lineages, or you change `splice-amulet` in `daml.yaml`, follow the upload and lineage playbooks in **[`fairmint/daml`](https://github.com/fairmint/daml)** before iterating.
 
 
 
@@ -309,7 +309,14 @@ See [[DAR-Backup]] for full documentation.
 
 ## NPM Publishing
 
-The package `@fairmint/open-captable-protocol-daml-js` is published to the public npm registry when changes are merged to `main` (see `publishConfig.access` in `package.json`).
+The package `@fairmint/open-captable-protocol-daml-js` is published to the public npm registry via **package-scoped release tags** (e.g. `OpenCapTable-v34-v0.0.2`), not by merging to `main` alone. See [[Package-Tag-Release-Process]] and `publishConfig.access` in `package.json`.
+
+**Release workflows:**
+
+| Workflow | Trigger | What it does |
+| -------- | ------- | ------------ |
+| **`release.yml`** (canonical) | Push package-scoped tag or manual `workflow_dispatch` | Build, DAR backup, lint/test, upload DAR (devnet + mainnet), create missing factories, `npm publish`, commit artifacts to `main` |
+| **`publish.yml`** (legacy) | Every push to `main` | `prepare-release`, `npm publish`, `v$VERSION` git tag — **npm only**; does **not** upload DARs or create factories |
 
 The published tarball includes one **merged `lib/`** tree built from **OpenCapTable (v34)** codegen plus bundled **DA** and **Splice** modules required at runtime. The **root** export exposes `Fairmint` (including `Fairmint.OpenCapTable.*`), **`DA`**, **`Splice`**, and **`OCP_TEMPLATES`** — stable aliases for `CapTable`, `IssuerAuthorization`, and `OcpFactory` `templateId` values (written by `scripts/create-root-index.ts`; [#210](https://github.com/Fairmint/open-captable-protocol-daml/pull/210) fixed a regression where `OCP_TEMPLATES` was missing from the root index). It does **not** export `Nft`, `CantonPayments`, or `OpenCapTableReports` on the root — use **`@fairmint/daml-js`** for those packages. Subpath exports include `opencaptable.dar`, `openCapTableDarPath`, and `ocp-factory-contract-id.json` (see root `package.json` `exports`).
 
@@ -337,7 +344,7 @@ If the packaged DAR is missing and steps 3–4 do not yield a file, the thrown `
 
 **CI:** `npm run verify-package` runs `verify-merged-lib` and `test:imports`: required `lib/` files, **no** `Nft` / `CantonPayments` on the root index, DAR helpers only on the `openCapTableDarPath` subpath, `OCP_TEMPLATES` present, and (`verify-merged-lib` + `test:imports`) keep `fs` off the browser-facing root entry.
 
-Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`) are built and tested in this monorepo but **are not** part of the **`@fairmint/open-captable-protocol-daml-js`** merged root export. Use **[Fairmint/daml](https://github.com/Fairmint/daml)** for JavaScript bindings to those and other non-OCP packages.
+Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`) are **not** built in this monorepo (moved to **`fairmint/daml`** in [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216)) and are **not** part of the **`@fairmint/open-captable-protocol-daml-js`** merged root export. Use **[Fairmint/daml](https://github.com/Fairmint/daml)** and **`@fairmint/daml-js`** for those packages.
 
 
 
@@ -368,7 +375,7 @@ When adding or modifying contract creation scripts (e.g., `create-*-factory.ts`)
 - Network-specific party IDs
 - Script location and output files
 
-**OcpFactory** (`scripts/create-ocp-factory.ts`): submits via **Intellect** only so `system_operator` is the Intellect/Catalyst participant (not 5n). `upload-dar` still targets both Intellect and 5n so either participant can exercise vetted contracts.
+**OcpFactory** (`scripts/create-ocp-factory.ts`): submits via **Intellect** only so `system_operator` is the Intellect/Catalyst participant (not 5n). `upload-dar` still targets both Intellect and 5n so either participant can exercise vetted contracts. Factory state is recorded in `generated/ocp-factory-contract-id.json`, which includes optional metadata fields `packageName`, `packageVersion`, `sourceDir`, and `updatedAt` (written by `create-ocp-factory.ts`; read by `detect-factory-need.ts` during tag releases).
 
 ## Architecture Decision Records
 

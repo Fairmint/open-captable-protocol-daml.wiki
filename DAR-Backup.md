@@ -54,10 +54,10 @@ npm run verify-dars
 
 ### CI Integration
 
-The CI workflow automatically:
+- **`check-dars.yml`** — runs on pushes that change `dars/**` (or the workflow file). Executes `npm run verify-dars` to ensure hashes match `dars.lock`.
+- **`release.yml`** — the package tag release workflow runs `npm run backup-dar` during build, then `npm run verify-dars` before publish; it commits updated `dars/` and `dars.lock` back to `main` when they change.
 
-1. Verifies all DAR hashes match `dars.lock`
-2. Fails PRs that modify DAR files without updating `dars.lock`
+PRs that modify DAR files without a matching `dars.lock` update will fail verification.
 
 ## dars.lock Format
 
