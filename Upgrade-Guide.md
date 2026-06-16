@@ -46,7 +46,7 @@ npm run upgrade-package -- --package OpenCapTable --type minor
 
 ### Script details
 
-See `scripts/README.md` if present; implementation: `scripts/upgrade-package.ts`.
+See `scripts/upgrade-package.ts`.
 
 ---
 

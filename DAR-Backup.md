@@ -18,13 +18,14 @@ The exact set of backed-up artifacts is defined by **`dars/dars.lock`** (and the
 
 ```
 dars/
-├── README.md                          # Human overview (see also this wiki page)
 ├── dars.lock                          # Hash manifest for CI verification
 ├── OpenCapTable-v34/
 │   └── 0.0.1/
 │       └── OpenCapTable-v34.dar       # Current core OCP package backup
-└── …                                  # Additional rows per dars.lock
+└── …                                  # Additional OpenCapTable-vNN/<version>/ rows per dars.lock
 ```
+
+There is no `dars/README.md` in the repo — this wiki page and `dars.lock` are the references.
 
 **Related archives:** Historical DAR backups for packages that are no longer stored under this repo’s `dars/` tree may also be maintained in **[Fairmint/daml](https://github.com/Fairmint/daml)** alongside its lockfile.
 

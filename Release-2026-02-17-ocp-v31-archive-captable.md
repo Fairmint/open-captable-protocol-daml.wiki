@@ -24,7 +24,7 @@ None. This is an additive change (new choice only).
 
 1. **New `ArchiveCapTable` choice**
    - Controlled by `context.system_operator` (not issuer)
-   - Asserts all 47 entity maps are empty before archiving (safety gate)
+   - Asserts all 46 entity maps are empty before archiving (safety gate; issuer archived separately)
    - Archives the issuer contract, then self-archives (consuming choice)
    - Template: `scripts/codegen/templates/CapTable.daml.template`
 

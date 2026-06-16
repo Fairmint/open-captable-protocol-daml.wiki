@@ -72,6 +72,8 @@ Commit message: `chore: record release artifacts for ${RELEASE_TAG} [skip ci]`.
 | **`release.yml`** (canonical) | `NPM_TOKEN` secret + `id-token: write` | Validates `NODE_AUTH_TOKEN` from `NPM_TOKEN` before publish |
 | **`publish.yml`** (legacy) | npm **trusted publishing** via GitHub Actions OIDC | No `NPM_TOKEN`; requires `id-token: write` and a trusted publisher configured on npmjs.com for this repo |
 
+For npm provenance, root `package.json` `repository.url` must be `https://github.com/Fairmint/open-captable-protocol-daml` (HTTPS, capital `Fairmint`, no `git+` prefix).
+
 ## Required GitHub secrets
 
 Applies to **`release.yml` only** (Canton upload + npm publish). `publish.yml` does not use these npm/Canton release secrets.

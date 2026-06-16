@@ -21,6 +21,8 @@
 * [Releases (index)](Releases)
 * [Package tag release process](Package-Tag-Release-Process)
 * [2026-05-04 — DAML extraction / fairmint-daml](Release-2026-05-04-daml-extraction-fairmint-daml)
+* [2026-03-05 — OCP v32 PPS-based conversion rename](Release-2026-03-05-ocp-v32-pps-based-conversion-rename)
+* [2026-02-17 — OCP v31 ArchiveCapTable](Release-2026-02-17-ocp-v31-archive-captable)
 
 **Other Fairmint DAML**
 

@@ -67,7 +67,7 @@ All OCF object types are implemented. See
 [ADR-001](https://github.com/fairmint/canton/blob/main/docs/developer/adr/001-ocf-captable-on-canton.md)
 for architecture and excluded/deprecated types.
 
-**Contributors:** Use [GitHub Issues](https://github.com/fairmint/open-captable-protocol-daml/issues) for bugs and feature requests.
+**Contributors:** Use [GitHub Issues](https://github.com/Fairmint/open-captable-protocol-daml/issues) for bugs and feature requests.
 
 
 ### Verifying Changes
@@ -398,7 +398,7 @@ See [[ADRs]] for the full ADR index.
 
 ## License
 
-The [main repository](https://github.com/fairmint/open-captable-protocol-daml) and the npm package **`@fairmint/open-captable-protocol-daml-js`** are distributed under **GNU General Public License v3.0 only** (SPDX `GPL-3.0-only`). See [`LICENSE`](https://github.com/fairmint/open-captable-protocol-daml/blob/main/LICENSE) in the repo root.
+The [main repository](https://github.com/Fairmint/open-captable-protocol-daml) and the npm package **`@fairmint/open-captable-protocol-daml-js`** are distributed under **GNU General Public License v3.0 only** (SPDX `GPL-3.0-only`). See [`LICENSE`](https://github.com/Fairmint/open-captable-protocol-daml/blob/main/LICENSE) in the repo root.
 
 ## Related Repos
 
