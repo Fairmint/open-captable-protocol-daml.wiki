@@ -2,6 +2,8 @@
 
 Release notes for **Open Cap Table** DAML in this repository. Releases that only affected packages now in [`fairmint/daml`](https://github.com/fairmint/daml) are not duplicated here; see that repo’s documentation.
 
+Operational release steps live in [[Package-Tag-Release-Process]].
+
 ## Release file naming
 
 ```

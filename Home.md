@@ -2,6 +2,8 @@
 
 > DAML implementation of the Open Cap Format (OCF) standard on Canton Network.
 
+This repository contains the OpenCapTable DAML package and npm bindings. Release automation uses package-scoped tags such as `OpenCapTable-v34-v0.0.2`; see [[Package-Tag-Release-Process]].
+
 ## Clone This Wiki
 
 ```bash
@@ -281,18 +283,9 @@ See [[Upgrade-Guide]] for full documentation.
 
 ### Release Process
 
-1. **Upgrade OCP package (this repo)**: e.g. `npm run upgrade-package -- --package OpenCapTable --type <major|minor>` (or edit `daml.yaml` for a minor bump)
-2. **Make code changes**: Edit DAML files as needed
-3. **Build & test**: `npm run build && npm run test`
-4. **Document the release** on the wiki [[Releases]] page (see naming convention there)
-5. **Deploy**:
-   ```bash
-   npm run upload-dar -- --package ocp --network devnet
-   npm run upload-dar -- --package ocp --network mainnet
-   npx tsx scripts/create-ocp-factory.ts --network devnet
-   npx tsx scripts/create-ocp-factory.ts --network mainnet
-   npm run verify-dars
-   ```
+Use package-scoped release tags such as `OpenCapTable-v34-v0.0.2`. The full automated release workflow, required secrets, and manual checks are documented in [[Package-Tag-Release-Process]].
+
+Document human-facing release notes on the wiki [[Releases]] page using the naming convention there.
 
 **Other packages:** Upload, vetting, and Splice lineages for CantonPayments and related DAML are documented and operated from **[`fairmint/daml`](https://github.com/fairmint/daml)** — not this repository.
 
@@ -350,27 +343,20 @@ Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`)
 
 ### How It Works
 
-1. **Create a PR** with your changes
-2. **Get it reviewed** and approved
-3. **Merge to main** - CI automatically:
-   - Builds DAML packages and generates TypeScript bindings
-   - Runs `npm run verify-package` (import checks, `verify-merged-lib` + `test:imports`, including DAR path subpath + root-index separation)
-   - Increments the patch version in `package.json`
-   - Generates a changelog from commits since last release
-   - Publishes to NPM
-   - Creates and pushes a git tag (e.g., `v0.2.52`)
+1. **Create a PR** with your changes.
+2. **Get it reviewed** and approved.
+3. **Merge to main** after CI passes.
+4. **Push a package-scoped release tag** such as `OpenCapTable-v34-v0.0.2` when the DAML package and npm package are ready to publish.
+5. **Let the tag workflow publish** after it builds, validates, uploads the DARs, creates missing factories, prepares npm artifacts, publishes npm, and records generated release artifacts back to `main`.
 
 ### Version Bumping
 
-- **Patch bumps** (0.2.51 → 0.2.52): Automatic on every merge to main
-- **Minor/Major bumps**: Manually update `package.json` version before merging
+- **DAML package version**: The package-scoped tag version must match `OpenCapTable-v34/daml.yaml`.
+- **npm package version**: Manually update the root `package.json` version before tagging when a new npm publication is expected.
 
 ### Manual Release (Local)
 
-```bash
-npm run prepare-release   # Bumps version, generates changelog
-npm publish               # Publishes to NPM (requires NPM_TOKEN)
-```
+Prefer the tag workflow in [[Package-Tag-Release-Process]]. Use local `npm publish` only for an explicitly approved manual recovery path.
 
 ## Contract Party Configuration
 

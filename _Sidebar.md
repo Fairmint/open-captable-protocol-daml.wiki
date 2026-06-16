@@ -19,6 +19,7 @@
 **Releases**
 
 * [Releases (index)](Releases)
+* [Package tag release process](Package-Tag-Release-Process)
 * [2026-05-04 — DAML extraction / fairmint-daml](Release-2026-05-04-daml-extraction-fairmint-daml)
 
 **Other Fairmint DAML**
