@@ -12,7 +12,7 @@ Major upgrade of the Open Cap Table Protocol from v27 to v28. This release chang
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| **OpenCapTable-v31** | 0.0.1 | EditIssuer now returns EditIssuerResult |
+| **OpenCapTable-v28** | 0.0.1 | EditIssuer now returns EditIssuerResult |
 
 ## Breaking Changes
 

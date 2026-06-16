@@ -15,7 +15,7 @@ Major upgrade of the Open Cap Table Protocol from v28 to v29. This release adds 
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| **OpenCapTable-v31** | 0.0.1 | OCF schema field completeness fixes |
+| **OpenCapTable-v29** | 0.0.1 | OCF schema field completeness fixes |
 
 ## Breaking Changes
 

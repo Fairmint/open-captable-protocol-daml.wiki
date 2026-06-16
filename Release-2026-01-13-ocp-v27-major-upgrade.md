@@ -12,11 +12,11 @@ Major upgrade of the Open Cap Table Protocol from v26 to v27. This is a breaking
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| **OpenCapTable-v31** | 0.0.1 | Major upgrade with breaking changes from v26 |
+| **OpenCapTable-v27** | 0.0.1 | Major upgrade with breaking changes from v26 |
 
 ## Breaking Changes
 
-- New package name: `OpenCapTable-v31` (was `OpenCapTable-v26`)
+- New package name: `OpenCapTable-v27` (was `OpenCapTable-v26`)
 - Requires new OCP Factory contract (existing v26 factories remain operational for legacy cap tables)
 - Updated template IDs (package name embedded in template ID)
 
@@ -63,7 +63,7 @@ After deployment, verify:
 
 1. **OCP Factory Contract IDs** are saved in `generated/ocp-factory-contract-id.json`
 2. **DAR backups** are recorded in `dars/dars.lock`
-3. **Template IDs** now use `OpenCapTable-v31`
+3. **Template IDs** now use `OpenCapTable-v27`
 4. **Dependent services** updated:
    - [ ] `ocp-canton-sdk` - Update package references
    - [ ] API services using OCP templates

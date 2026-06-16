@@ -49,7 +49,7 @@ Additionally, the value per coupon depends on total coupons issued network-wide 
 
 ### 2. Separate CouponMinter Service
 
-Coupon minting is decoupled from the main OCP system contracts into a dedicated backend **CouponMinter** service. This provides:
+Coupon minting is decoupled from the main OCP system contracts into a dedicated backend **CouponMinter** service (implemented in **[`fairmint/daml`](https://github.com/fairmint/daml)**; this repo only ships Splice helpers for featured-app integration). This provides:
 
 - **Rate limiting**: Configurable TPS limit to avoid overwhelming the network
 - **Audit trail**: Contract ID attribution for each coupon batch

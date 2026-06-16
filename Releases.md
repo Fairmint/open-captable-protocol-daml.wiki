@@ -14,6 +14,8 @@ YYYY-MM-DD-title.md
 
 **OpenCapTable-v34** (`0.0.1` in `daml.yaml`) is the active OCP package. Production releases use package-scoped tags and automated `release.yml` ([ENG-467](https://github.com/fairmint/open-captable-protocol-daml/pull/223) / [[Package-Tag-Release-Process]]). No separate release note page is required until a tagged production release ships.
 
+The npm package **`@fairmint/open-captable-protocol-daml-js`** is versioned separately (currently **0.3.2** on npm); that number comes from root `package.json`, not `daml.yaml`.
+
 ## All releases (this wiki)
 
 | Date | Title | Networks |

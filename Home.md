@@ -185,8 +185,8 @@ See [canton/docs/developer/adr/001-ocf-captable-on-canton.md](https://github.com
 
 ### Key Patterns
 
-- **Issuer as factory** - Issuer contract creates all other OCF objects
-- **Dual signatories** - All contracts require issuer + system operator
+- **CapTable as authority** — Single `CapTable` contract holds maps of OCF object IDs and handles all create/edit/delete via `UpdateCapTable` (see [[ADR-002-Stateful-Issuer]]); `Issuer` is a plain OCF object, not a factory
+- **Dual signatories** — All contracts require issuer + system operator
 - **Archive + recreate** - No direct mutation; archive old contract, create new one
 - **Batch operations** - Use `UpdateCapTable` choice for efficient bulk creates/edits/deletes
 
@@ -358,8 +358,10 @@ Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`)
 
 ### Version Bumping
 
-- **DAML package version**: The package-scoped tag version must match `OpenCapTable-v34/daml.yaml`.
-- **npm package version**: Manually update the root `package.json` version before tagging when a new npm publication is expected.
+Two version numbers are intentional and independent:
+
+- **DAML package version** (`OpenCapTable-v34/daml.yaml`, e.g. `0.0.1`) — source of truth for on-chain package identity; the package-scoped release tag suffix must match this. `scripts/packages.ts` reads `daml.yaml` at build time.
+- **npm package version** (root `package.json`, e.g. `0.3.x`) — tracks the published JS tarball; bump manually before tagging when a new npm publication is expected. Latest published: **0.3.2**.
 
 ### Manual Release (Local)
 

@@ -2,7 +2,15 @@
 
 DAML Script tests live in `Test/` at the repo root. Run them with `npm run test` from the repository root (not from `Test/` alone).
 
-CI runs `npm run verify-package` after codegen: `verify-package-imports`, **`verify-merged-lib`** (required bundled files, `require('./lib/index.js')`, root **`OCP_TEMPLATES`**, subpath **`openCapTableDarPath`**, **no** `Nft` / `CantonPayments` on root index, **no DAR helpers on root**), **`test:imports`**. The workflow runs **`npm run check-upgrade-compat`** after DAML build and before codegen. See **DAR path resolution** on [[Home]] for `resolveOpenCapTableDarPath` / `OPEN_CAP_TABLE_DAR_PATH`. Verification scripts for other Fairmint packages live with **`fairmint/daml`** or downstream repos — not in this CI workflow.
+CI (after `npm run build`):
+
+- **`npm run check-upgrade-compat`** — runs after DAML build, before codegen
+- **`npm run codegen`** then **`npm run verify-package`**:
+  - `verify-package-imports`
+  - **`verify-merged-lib`** — required bundled files, `require('./lib/index.js')`, root **`OCP_TEMPLATES`**, subpath **`openCapTableDarPath`**, **no** `Nft` / `CantonPayments` on root index, **no DAR helpers on root**
+  - **`test:imports`**
+
+See **DAR path resolution** on [[Home]] for `resolveOpenCapTableDarPath` / `OPEN_CAP_TABLE_DAR_PATH`. Verification scripts for other Fairmint packages live with **`fairmint/daml`** or downstream repos — not in this CI workflow.
 
 ## Test Requirements
 
