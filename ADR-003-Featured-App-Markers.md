@@ -1,5 +1,9 @@
 # ADR-003: Value-Based Coupon Minting for OCP Transactions
 
+## Scope
+
+**Coupon policy and CouponMinter** live in **[`fairmint/daml`](https://github.com/fairmint/daml)**. This repo ships **Splice featured-app helpers** only; it does not implement coupon minting.
+
 ## Status
 
 **Implemented** | 2026-01-13

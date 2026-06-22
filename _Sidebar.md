@@ -20,6 +20,7 @@
 
 * [Releases (index)](Releases)
 * [Package tag release process](Package-Tag-Release-Process)
+* [2026-06-22 — OCP v35 SDK scaffold](Release-2026-06-22-ocp-v35-sdk-scaffold)
 * [2026-05-04 — OCP v34 major upgrade](Release-2026-05-04-ocp-v34-major-upgrade)
 * [2026-05-04 — DAML extraction / fairmint-daml](Release-2026-05-04-daml-extraction-fairmint-daml)
 * [2026-03-05 — OCP v32 PPS-based conversion rename](Release-2026-03-05-ocp-v32-pps-based-conversion-rename)

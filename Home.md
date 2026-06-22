@@ -2,7 +2,15 @@
 
 > DAML implementation of the Open Cap Format (OCF) standard on Canton Network.
 
-This repository contains the OpenCapTable DAML package and npm bindings. Release automation uses package-scoped tags such as `OpenCapTable-v34-v0.0.2`; see [[Package-Tag-Release-Process]].
+This repository contains the OpenCapTable DAML package and npm bindings. Release automation uses package-scoped tags such as `OpenCapTable-v35-v0.0.1`; see [[Package-Tag-Release-Process]].
+
+## Current deployment
+
+| Layer | Package / version | Notes |
+| ----- | ----------------- | ----- |
+| **Source** | `OpenCapTable-v35` (`0.0.1`, SDK 3.5.1) | Current repo; contract logic unchanged from v34 ([#230](https://github.com/Fairmint/open-captable-protocol-daml/pull/230)) |
+| **On-chain** | `OpenCapTable-v34` (`0.0.1`) | Still deployed on devnet + mainnet per `dars/dars.lock` until v35 upload |
+| **npm** | `@fairmint/open-captable-protocol-daml-js` **0.3.5** | JS bindings from v35 source; separate from on-chain package id |
 
 ## Clone This Wiki
 
@@ -52,8 +60,8 @@ export PATH="$HOME/.dpm/bin:$PATH"
 
 | Directory / item | Purpose |
 | ---------------- | ------- |
-| `OpenCapTable-v34/` | Core OCF contracts (source in this repo) |
-| `Test/` | DAML Script tests; `data-dependencies` → built `OpenCapTable-v34` DAR |
+| `OpenCapTable-v35/` | Core OCF contracts (source in this repo) |
+| `Test/` | DAML Script tests; `data-dependencies` → built `OpenCapTable-v35` DAR |
 | `scripts/` | TypeScript: codegen, deploy, verify, npm runtime |
 | `libs/splice/` | Git submodule (Splice DARs for OCP `data-dependencies`) |
 | `dars/` | OpenCapTable DAR backups and `dars.lock` (OCP only; see [[DAR-Backup]]) |
@@ -229,8 +237,8 @@ Sum types in DAML require each constructor to have a single argument:
 data OcfCreateData = OcfCreateFoo FooOcfData | OcfCreateBar BarOcfData
 data OcfEditData = OcfEditFoo FooOcfData | OcfEditBar BarOcfData
 
--- Deletes: Tagged ID type (need to know which map to delete from)
-data OcfObjectId = OcfFooId Text | OcfBarId Text
+-- Deletes: tagged by type (need to know which map to delete from)
+data OcfDeleteData = OcfDeleteFoo Text | OcfDeleteBar Text
 ```
 
 ### Choice Wrapping Limitation
@@ -257,21 +265,21 @@ choice CreateFoo : ContractId CapTable
 
 ```bash
 # Check if type already exists
-grep -r "data OcfYourType" OpenCapTable-v34/daml/
+grep -r "data OcfYourType" OpenCapTable-v35/daml/
 ```
 
 ## Package Upgrades & Releases
 
 ### Major vs Minor Upgrades
 
-- **Major upgrade** (breaking change): Creates new package directory (e.g., `OpenCapTable-v33` → `OpenCapTable-v34`)
+- **Major upgrade** (breaking change): Creates new package directory (e.g., `OpenCapTable-v34` → `OpenCapTable-v35`)
 - **Minor upgrade** (non-breaking): Increments patch version (e.g., `0.0.1` → `0.0.2`)
 
 > **AI agents:** Never perform a major version upgrade without explicit instructions from the user.
 
 ### Upgrade Script
 
-For **this** repo, the versioned OCP package folder is `OpenCapTable-vNN` (e.g. `OpenCapTable-v34`). The script matches the **base name** of that folder (e.g. `OpenCapTable` → `OpenCapTable-v34`).
+For **this** repo, the versioned OCP package folder is `OpenCapTable-vNN` (e.g. `OpenCapTable-v35`). The script matches the **base name** of that folder (e.g. `OpenCapTable` → `OpenCapTable-v35`).
 
 ```bash
 npm run upgrade-package -- --package OpenCapTable --type major
@@ -283,7 +291,7 @@ See [[Upgrade-Guide]] for full documentation.
 
 ### Release Process
 
-Use package-scoped release tags such as `OpenCapTable-v34-v0.0.2`. The full automated release workflow, required secrets, and manual checks are documented in [[Package-Tag-Release-Process]].
+Use package-scoped release tags such as `OpenCapTable-v35-v0.0.1`. The full automated release workflow, required secrets, and manual checks are documented in [[Package-Tag-Release-Process]].
 
 Document human-facing release notes on the wiki [[Releases]] page using the naming convention there.
 
@@ -299,7 +307,7 @@ DAR files uploaded to mainnet are backed up in `dars/` to preserve the exact byt
 
 ```bash
 # After successful mainnet upload, backup the DAR:
-npm run backup-dar -- --package OpenCapTable-v34 --version 0.0.1 --network mainnet
+npm run backup-dar -- --package OpenCapTable-v35 --version 0.0.1 --network mainnet
 
 # Verify all backed-up DARs (also runs in CI):
 npm run verify-dars
@@ -309,7 +317,7 @@ See [[DAR-Backup]] for full documentation.
 
 ## NPM Publishing
 
-The package `@fairmint/open-captable-protocol-daml-js` is published to the public npm registry via **package-scoped release tags** (e.g. `OpenCapTable-v34-v0.0.2`), not by merging to `main` alone. See [[Package-Tag-Release-Process]] and `publishConfig.access` in `package.json`.
+The package `@fairmint/open-captable-protocol-daml-js` is published to the public npm registry via **package-scoped release tags** (e.g. `OpenCapTable-v35-v0.0.1`), not by merging to `main` alone. See [[Package-Tag-Release-Process]] and `publishConfig.access` in `package.json`.
 
 **Release workflows:**
 
@@ -327,11 +335,11 @@ The package `@fairmint/open-captable-protocol-daml-js` is published to the publi
 | **`ci.yml`** | Every push | Build, lint/format (with auto-fix), DAML lint, upgrade-compat check, codegen, verify-package, tests |
 | **`check-dars.yml`** | Changes under `dars/` | Verifies backed-up DAR integrity (`npm run verify-dars`) |
 
-The published tarball includes one **merged `lib/`** tree built from **OpenCapTable (v34)** codegen plus bundled **DA** and **Splice** modules required at runtime. The **root** export exposes `Fairmint` (including `Fairmint.OpenCapTable.*`), **`DA`**, **`Splice`**, and **`OCP_TEMPLATES`** — stable aliases for `CapTable`, `IssuerAuthorization`, and `OcpFactory` `templateId` values (written by `scripts/create-root-index.ts`; [#210](https://github.com/Fairmint/open-captable-protocol-daml/pull/210) fixed a regression where `OCP_TEMPLATES` was missing from the root index). It does **not** export `Nft`, `CantonPayments`, or `OpenCapTableReports` on the root — use **`@fairmint/daml-js`** for those packages. Subpath exports include `opencaptable.dar`, `openCapTableDarPath`, and `ocp-factory-contract-id.json` (see root `package.json` `exports`).
+The published tarball includes one **merged `lib/`** tree built from **OpenCapTable (v35)** codegen plus bundled **DA** and **Splice** modules required at runtime. The **root** export exposes `Fairmint` (including `Fairmint.OpenCapTable.*`), **`DA`**, **`Splice`**, and **`OCP_TEMPLATES`** — stable aliases for `CapTable`, `IssuerAuthorization`, and `OcpFactory` `templateId` values (written by `scripts/create-root-index.ts`; [#210](https://github.com/Fairmint/open-captable-protocol-daml/pull/210) fixed a regression where `OCP_TEMPLATES` was missing from the root index). It does **not** export `Nft`, `CantonPayments`, or `OpenCapTableReports` on the root — use **`@fairmint/daml-js`** for those packages. Subpath exports include `opencaptable.dar`, `openCapTableDarPath`, and `ocp-factory-contract-id.json` (see root `package.json` `exports`).
 
 **Other packages:** JS bindings for Reports, NFT, CantonPayments, and related Fairmint DAML are published from **[fairmint/daml](https://github.com/fairmint/daml)** (`@fairmint/daml-js`), not this repo.
 
-**OpenCapTable DAR (npm):** The package also publishes a **stable subpath** `@fairmint/open-captable-protocol-daml-js/opencaptable.dar`, resolved to `published-dars/OpenCapTable.dar` in the tarball. That file is produced at the end of `npm run codegen` (which copies the built DAR from `OpenCapTable-v34/.daml/dist/` after `npm run build`). It is gitignored locally; CI and `npm publish` run codegen so consumers get the DAR matching the published JS.
+**OpenCapTable DAR (npm):** The package also publishes a **stable subpath** `@fairmint/open-captable-protocol-daml-js/opencaptable.dar`, resolved to `published-dars/OpenCapTable.dar` in the tarball. That file is produced at the end of `npm run codegen` (which copies the built DAR from `OpenCapTable-v35/.daml/dist/` after `npm run build`). It is gitignored locally; CI and `npm publish` run codegen so consumers get the DAR matching the published JS.
 
 - **Programmatic path:** import `getOpenCapTableDarPath()`, `resolveOpenCapTableDarPath()`, `OPEN_CAP_TABLE_DAR_PATH_ENV`, and `OPEN_CAP_TABLE_DAR_EXPORT_SUBPATH` **only** from `@fairmint/open-captable-protocol-daml-js/openCapTableDarPath` (Node `fs`; not exposed on the package root so Next.js and other browser bundles stay valid). Returns an absolute path; throws if the staged DAR is missing—e.g. corrupt install or checkout without codegen. `OPEN_CAP_TABLE_DAR_EXPORT_SUBPATH` is `'./opencaptable.dar'`, matching `package.json` `exports["./opencaptable.dar"]` for bundlers and tooling.
 - **Resolver-style:** `require.resolve('@fairmint/open-captable-protocol-daml-js/opencaptable.dar')` or `createRequire(import.meta.url).resolve(...)` from ESM.
@@ -358,15 +366,15 @@ Equity certificate packages (`EquityCertificateShared`, `EquityCertificate-v01`)
 1. **Create a PR** with your changes.
 2. **Get it reviewed** and approved.
 3. **Merge to main** after CI passes.
-4. **Push a package-scoped release tag** such as `OpenCapTable-v34-v0.0.2` when the DAML package and npm package are ready to publish.
+4. **Push a package-scoped release tag** such as `OpenCapTable-v35-v0.0.1` when the DAML package and npm package are ready to publish.
 5. **Let the tag workflow publish** after it builds, validates, uploads the DARs, creates missing factories, prepares npm artifacts, publishes npm, and records generated release artifacts back to `main`.
 
 ### Version Bumping
 
 Two version numbers are intentional and independent:
 
-- **DAML package version** (`OpenCapTable-v34/daml.yaml`, e.g. `0.0.1`) — source of truth for on-chain package identity; the package-scoped release tag suffix must match this. `scripts/packages.ts` reads `daml.yaml` at build time.
-- **npm package version** (root `package.json`, e.g. `0.3.x`) — tracks the published JS tarball; bump manually before tagging when a new npm publication is expected. Latest published on npm: **0.3.4** (root `package.json` may lag until the next release bump).
+- **DAML package version** (`OpenCapTable-v35/daml.yaml`, e.g. `0.0.1`) — source of truth for on-chain package identity; the package-scoped release tag suffix must match this. `scripts/packages.ts` reads `daml.yaml` at build time.
+- **npm package version** (root `package.json`, e.g. `0.3.x`) — tracks the published JS tarball; bump manually before tagging when a new npm publication is expected. Latest published on npm: **0.3.5** (root `package.json` may lag until the next release bump).
 
 ### Manual Release (Local)
 
@@ -382,7 +390,7 @@ When adding or modifying contract creation scripts (e.g., `create-*-factory.ts`)
 - Network-specific party IDs
 - Script location and output files
 
-**OcpFactory** (`scripts/create-ocp-factory.ts`): submits via **Intellect** only so `system_operator` is the Intellect/Catalyst participant (not 5n). `upload-dar` still targets both Intellect and 5n so either participant can exercise vetted contracts. Factory state is recorded in `generated/ocp-factory-contract-id.json`, which includes optional metadata fields `packageName`, `packageVersion`, `sourceDir`, and `updatedAt` (written by `create-ocp-factory.ts`; read by `detect-factory-need.ts` during tag releases).
+**OcpFactory** (`scripts/create-ocp-factory.ts`): submits via **Intellect** only so `system_operator` is the Intellect/Catalyst participant (not 5n). `upload-dar` still targets both Intellect and 5n so either participant can exercise vetted contracts. Factory state is recorded in `generated/ocp-factory-contract-id.json` (per-network contract IDs plus optional `packageName`, `packageVersion`, `sourceDir`, `updatedAt` written on factory creation; read by `detect-factory-need.ts` during tag releases). On-chain factories still reference **v34** until v35 is uploaded and factories are redeployed.
 
 ## Architecture Decision Records
 

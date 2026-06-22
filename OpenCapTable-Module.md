@@ -4,7 +4,7 @@ This module contains the Open Cap Table Protocol (OpenCapTable) DAML implementat
 
 For shared coding guidelines that apply to all OCP DAML packages, see the [[Home]] wiki page.
 
-**Current version**: `OpenCapTable-v34`
+**Current version**: `OpenCapTable-v35` (source). On-chain deployments still use **v34** until upload — see [[Releases]].
 
 Companion NFT and other non-OCP packages are maintained in **`fairmint/daml`**; see [[Contract-Diagram]] and [[Home]] (`@fairmint/daml-js`). **`dars/`** in this repo backs up **OpenCapTable** DARs only ([#217](https://github.com/Fairmint/open-captable-protocol-daml/pull/217)); non-OCP DAR history lives with **`fairmint/daml`**.
 

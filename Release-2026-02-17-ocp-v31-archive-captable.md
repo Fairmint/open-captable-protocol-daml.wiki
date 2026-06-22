@@ -1,6 +1,6 @@
 # Release: OCP v31 Patch 0.0.4 (ArchiveCapTable choice)
 
-> **Historical** — current package: **OpenCapTable-v34**
+> **Historical** — current source: **OpenCapTable-v35**; see [[Releases]]
 
 **Date**: 2026-02-17
 **Author**: NC

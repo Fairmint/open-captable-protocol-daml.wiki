@@ -2,6 +2,8 @@
 
 This wiki indexes **Open Cap Table Protocol (OCP)** decisions for this repository. ADRs for other Fairmint DAML packages (CantonPayments, CouponMinter, Reports, proof-of-ownership, NFT, equity certificate, etc.) are maintained with **[`fairmint/daml`](https://github.com/fairmint/daml)**.
 
+**Package note:** Repo source is **OpenCapTable-v35**; on-chain deployments may still run **v34** until upload. See [[Releases]].
+
 ## ADR index
 
 | # | Title | Status | Date |

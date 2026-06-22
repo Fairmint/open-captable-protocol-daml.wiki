@@ -2,7 +2,7 @@
 
 The repo `dars/` tree preserves versioned DAR (DAML Archive) files for **OpenCapTable** uploads. Since DAML builds are only deterministic when using the exact same compiler version, we store the exact bytes of published packages here.
 
-As of [#217](https://github.com/Fairmint/open-captable-protocol-daml/pull/217), **`dars/` and `dars.lock` keep only `OpenCapTable-vNN` backups** (currently **v34**). Older OCP DARs and packages maintained in [`fairmint/daml`](https://github.com/fairmint/daml) are **not** backed up in this tree—use that repo (and its lockfiles / release process) for those artifacts. [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216) moved non-OCP sources out of this repo; [#217](https://github.com/Fairmint/open-captable-protocol-daml/pull/217) aligns checked-in backups with the OCP-only layout.
+As of [#217](https://github.com/Fairmint/open-captable-protocol-daml/pull/217), **`dars/` and `dars.lock` keep only `OpenCapTable-vNN` backups** (currently **v34** on-chain, **v35** local backup with `networks: []`). Older OCP DARs and packages maintained in [`fairmint/daml`](https://github.com/fairmint/daml) are **not** backed up in this tree—use that repo (and its lockfiles / release process) for those artifacts. [#216](https://github.com/Fairmint/open-captable-protocol-daml/pull/216) moved non-OCP sources out of this repo; [#217](https://github.com/Fairmint/open-captable-protocol-daml/pull/217) aligns checked-in backups with the OCP-only layout.
 
 **Not the same as the npm DAR:** The published JS package `@fairmint/open-captable-protocol-daml-js` also ships a copy of the current OpenCapTable DAR under a stable export path (`opencaptable.dar` → `published-dars/OpenCapTable.dar`; see the **NPM Publishing** section on [[Home]], including `getOpenCapTableDarPath()` / **`resolveOpenCapTableDarPath()`**, env var **`OPEN_CAP_TABLE_DAR_PATH`**, and sibling overrides). That artifact is for **downstream tooling** tied to the npm release, while `dars/` is the **canonical backup** of deployed **OpenCapTable** package/version pairs for verification and rollback.
 
@@ -21,7 +21,10 @@ dars/
 ├── dars.lock                          # Hash manifest for CI verification
 ├── OpenCapTable-v34/
 │   └── 0.0.1/
-│       └── OpenCapTable-v34.dar       # Current core OCP package backup
+│       └── OpenCapTable-v34.dar       # On-chain (devnet + mainnet)
+├── OpenCapTable-v35/
+│   └── 0.0.1/
+│       └── OpenCapTable-v35.dar       # Local backup (not yet uploaded)
 └── …                                  # Additional OpenCapTable-vNN/<version>/ rows per dars.lock
 ```
 
@@ -36,7 +39,7 @@ There is no `dars/README.md` in the repo — this wiki page and `dars.lock` are 
 Back up the DAR file after uploading to mainnet:
 
 ```bash
-npm run backup-dar -- --package OpenCapTable-v34 --version 0.0.1
+npm run backup-dar -- --package OpenCapTable-v35 --version 0.0.1
 ```
 
 This will:

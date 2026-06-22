@@ -25,4 +25,4 @@ See **DAR path resolution** on [[Home]] for `resolveOpenCapTableDarPath` / `OPEN
 npm run test
 ```
 
-Tests live under `Test/daml/` (DAML Script). `Test/daml.yaml` depends on the built **`OpenCapTable-v34`** DAR only (see `data-dependencies`). Cross-package integration with DAML maintained in **`fairmint/daml`** belongs in that repo or in consumer test suites — not in this tree.
+Tests live under `Test/daml/` (DAML Script). `Test/daml.yaml` depends on the built **`OpenCapTable-v35`** DAR only (see `data-dependencies`). Cross-package integration with DAML maintained in **`fairmint/daml`** belongs in that repo or in consumer test suites — not in this tree.

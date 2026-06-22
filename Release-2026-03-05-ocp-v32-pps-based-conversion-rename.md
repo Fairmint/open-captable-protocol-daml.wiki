@@ -1,6 +1,6 @@
 # Release: OCP v32 Major Upgrade
 
-> **Historical** — current package: **OpenCapTable-v34**
+> **Historical** — current source: **OpenCapTable-v35**; see [[Releases]]
 
 **Date**: 2026-03-05
 **Networks**: devnet, mainnet

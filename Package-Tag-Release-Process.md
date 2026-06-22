@@ -5,17 +5,17 @@ Canonical runbook for production releases of OpenCapTable and the `@fairmint/ope
 ## Tag format
 
 ```text
-OpenCapTable-v34-v0.0.2
+OpenCapTable-v35-v0.0.1
 ```
 
-- Prefix: configured package from `scripts/packages.ts` (`ocp` → `OpenCapTable-v34` today).
-- Suffix `-v<semver>` must match `OpenCapTable-v34/daml.yaml`.
+- Prefix: configured package from `scripts/packages.ts` (`ocp` → `OpenCapTable-v35` today).
+- Suffix `-v<semver>` must match `OpenCapTable-v35/daml.yaml`.
 - Root `package.json` version must be bumped **before** tagging when a new npm publication is expected.
 
 ## Triggers
 
 - **Push tag** matching `OpenCapTable-v*-v*` → runs `.github/workflows/release.yml`.
-- **Manual:** GitHub Actions → **Package Tag Release** → **Run workflow** → set `release_tag` (e.g. `OpenCapTable-v34-v0.0.2`).
+- **Manual:** GitHub Actions → **Package Tag Release** → **Run workflow** → set `release_tag` (e.g. `OpenCapTable-v35-v0.0.1`).
 
 Concurrency is per tag; overlapping runs for the same tag are serialized.
 
@@ -94,7 +94,7 @@ Use Node 20 when running locally:
 
 ```bash
 node --version
-npx tsx scripts/parse-release-tag.ts OpenCapTable-v34-v0.0.2
+npx tsx scripts/parse-release-tag.ts OpenCapTable-v35-v0.0.1
 npm run build && npm run test
 ```
 

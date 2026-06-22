@@ -1,5 +1,7 @@
 # Release: OCP v34 Major Upgrade
 
+> **On-chain package** — still deployed on devnet + mainnet. Current **source** is **OpenCapTable-v35**; see [[Releases]].
+
 **Date**: 2026-05-04  
 **Networks**: devnet, mainnet
 
@@ -11,12 +13,12 @@
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| **OpenCapTable-v34** | 0.0.1 | Current OCP package (sdk-version 3.4.10) |
+| **OpenCapTable-v34** | 0.0.1 | On-chain OCP package (sdk-version 3.4.10) |
 
 ## Related
 
 - [[Release-2026-05-04-daml-extraction-fairmint-daml]] — non-OCP DAML moved to `fairmint/daml`
-- npm **`@fairmint/open-captable-protocol-daml-js`** **0.3.4** — separate versioning from the DAML package
+- npm **`@fairmint/open-captable-protocol-daml-js`** **0.3.5** — separate versioning from the DAML package
 - Package-scoped release tags via `release.yml` ([ENG-467](https://github.com/fairmint/open-captable-protocol-daml/pull/223) / [[Package-Tag-Release-Process]])
 
 ---

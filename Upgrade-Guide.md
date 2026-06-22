@@ -6,7 +6,7 @@ Quick reference for upgrading DAML packages.
 
 ### Multi-package
 
-[`multi-package.yaml`](https://github.com/fairmint/open-captable-protocol-daml/blob/main/multi-package.yaml) lists **`OpenCapTable-v34`** and **`Test`**.
+[`multi-package.yaml`](https://github.com/fairmint/open-captable-protocol-daml/blob/main/multi-package.yaml) lists **`OpenCapTable-v35`** and **`Test`**.
 
 ### Commands
 
@@ -18,7 +18,7 @@ npm run upgrade-package -- --package OpenCapTable --type major
 
 The script resolves **`OpenCapTable`** to the versioned folder `OpenCapTable-vNN` (highest `NN`).
 
-**Minor version** (patch bump in `OpenCapTable-v34/daml.yaml`):
+**Minor version** (patch bump in `OpenCapTable-v35/daml.yaml`):
 
 ```bash
 npm run upgrade-package -- --package OpenCapTable --type minor
@@ -35,14 +35,14 @@ npm run upgrade-package -- --package OpenCapTable --type minor
 **Minor**
 
 - `daml.yaml` patch version in the package folder
-- References to `OpenCapTable-v34-x.y.z` DAR strings updated where present
+- References to `OpenCapTable-v35-x.y.z` DAR strings updated where present
 
 ### Workflow
 
 1. Run the upgrade script (or edit `daml.yaml` for a one-off patch).
 2. `git diff` / review.
 3. `npm run build && npm run test` (and `npm run codegen` / `npm run verify-package` if you publish JS).
-4. If an npm publish is needed: bump the root `package.json` version, merge to `main`, then push a package-scoped release tag per [[Package-Tag-Release-Process]] (e.g. `OpenCapTable-v34-v0.0.2`).
+4. If an npm publish is needed: bump the root `package.json` version, merge to `main`, then push a package-scoped release tag per [[Package-Tag-Release-Process]] (e.g. `OpenCapTable-v35-v0.0.1`).
 
 ### Script details
 

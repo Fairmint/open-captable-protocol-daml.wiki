@@ -1,6 +1,6 @@
 # Release: OCP v29 Major Upgrade
 
-> **Historical** — current package: **OpenCapTable-v34**
+> **Historical** — current source: **OpenCapTable-v35**; see [[Releases]]
 
 **Date**: 2026-01-15
 **Author**: NC
