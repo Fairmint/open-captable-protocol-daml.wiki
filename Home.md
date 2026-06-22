@@ -8,7 +8,7 @@ This repository contains the OpenCapTable DAML package and npm bindings. Release
 
 | Layer | Package / version | Notes |
 | ----- | ----------------- | ----- |
-| **Source** | `OpenCapTable-v35` (`0.0.1`, SDK 3.5.1) | Current repo; contract logic unchanged from v34 ([#230](https://github.com/Fairmint/open-captable-protocol-daml/pull/230)) |
+| **Source** | `OpenCapTable-v35` (`0.0.2`, SDK 3.5.1) | Current repo; **0.0.2** enforces conversion mechanism validation at issuance ([#233](https://github.com/Fairmint/open-captable-protocol-daml/pull/233); see [[Release-2026-06-22-ocp-v35-conversion-mechanism-validation]]) |
 | **On-chain** | `OpenCapTable-v34` (`0.0.1`) | Still deployed on devnet + mainnet per `dars/dars.lock` until v35 upload |
 | **npm** | `@fairmint/open-captable-protocol-daml-js` **0.3.5** | JS bindings from v35 source; separate from on-chain package id |
 
@@ -307,7 +307,7 @@ DAR files uploaded to mainnet are backed up in `dars/` to preserve the exact byt
 
 ```bash
 # After successful mainnet upload, backup the DAR:
-npm run backup-dar -- --package OpenCapTable-v35 --version 0.0.1 --network mainnet
+npm run backup-dar -- --package OpenCapTable-v35 --version 0.0.2 --network mainnet
 
 # Verify all backed-up DARs (also runs in CI):
 npm run verify-dars

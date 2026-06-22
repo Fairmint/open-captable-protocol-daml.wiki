@@ -12,7 +12,7 @@ YYYY-MM-DD-title.md
 
 ## Current package
 
-**Source:** **OpenCapTable-v35** (`0.0.1`, SDK 3.5.1) — see [[Release-2026-06-22-ocp-v35-sdk-scaffold]] ([#230](https://github.com/Fairmint/open-captable-protocol-daml/pull/230)).
+**Source:** **OpenCapTable-v35** (`0.0.2`, SDK 3.5.1) — see [[Release-2026-06-22-ocp-v35-conversion-mechanism-validation]] ([#233](https://github.com/Fairmint/open-captable-protocol-daml/pull/233)).
 
 **On-chain:** **OpenCapTable-v34** (`0.0.1`) remains deployed to devnet and mainnet per `dars/dars.lock` until v35 upload. See [[Release-2026-05-04-ocp-v34-major-upgrade]].
 
@@ -24,6 +24,7 @@ The npm package **`@fairmint/open-captable-protocol-daml-js`** is versioned sepa
 
 | Date | Title | Networks |
 |------|-------|----------|
+| 2026-06-22 | [[Release-2026-06-22-ocp-v35-conversion-mechanism-validation]] | none (local backup) |
 | 2026-06-22 | [[Release-2026-06-22-ocp-v35-sdk-scaffold]] | none (local backup) |
 | 2026-05-04 | [[Release-2026-05-04-ocp-v34-major-upgrade]] | devnet, mainnet |
 | 2026-05-04 | [[Release-2026-05-04-daml-extraction-fairmint-daml]] | n/a (repo split #216; OCP-only `dars/` / lockfile #217; `@fairmint/daml-js` for non-OCP JS) |
