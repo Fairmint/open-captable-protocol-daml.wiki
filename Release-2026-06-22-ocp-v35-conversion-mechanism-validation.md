@@ -7,7 +7,7 @@
 
 ## Summary
 
-Minor version bump **0.0.1 → 0.0.2** for **OpenCapTable-v35** (DAML SDK **3.5.1**). Adds conversion mechanism validators with full enum variant coverage and wires them into convertible issuance and warrant exercise paths. Contract templates are unchanged from the v35 scaffold; this release tightens `ensure` validation only.
+Minor version bump **0.0.1 → 0.0.2** for **OpenCapTable-v35** (DAML SDK **3.5.1**). Adds conversion mechanism validators with full enum variant coverage and wires them into convertible issuance and warrant issuance paths. Contract templates are unchanged from the v35 scaffold; this release tightens `ensure` validation only.
 
 | Layer | Status |
 | ----- | ------ |
@@ -28,7 +28,7 @@ Minor version bump **0.0.1 → 0.0.2** for **OpenCapTable-v35** (DAML SDK **3.5.
 ## Changes
 
 - Validators in `Fairmint.OpenCapTable.Types.Conversion` (`Conversion.daml`)
-- `ConvertibleIssuance` and `WarrantExercise` call mechanism validators via conversion triggers/rights
+- `ConvertibleIssuance` and `WarrantIssuance` call mechanism validators via conversion triggers/rights
 - `TestConversionMechanisms.daml` — regression tests for every mechanism variant
 
 ## Version info
