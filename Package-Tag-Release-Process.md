@@ -33,7 +33,7 @@ Matches `release.yml`:
 1. **Checkout** tag (or `workflow_dispatch` input), with LFS and submodules.
 2. **Parse tag** — `scripts/parse-release-tag.ts` → package key, source dir, version.
 3. **Validate** release secrets (Canton OAuth + `NPM_TOKEN` for npm publish).
-4. **Validate npm version** — root `package.json` version must **not** already exist on npm.
+4. **Validate npm version** — a new release requires an unpublished root `package.json` version. A retry may resume an already-published version only when both exact deployment success tags already exist.
 5. **Validate tag at `origin/main`** — release tag commit must equal current `origin/main` (refuses stale tags).
 6. **Build and validate:**
    - `npm run build`
