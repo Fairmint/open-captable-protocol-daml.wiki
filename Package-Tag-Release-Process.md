@@ -54,6 +54,8 @@ Matches `release.yml`:
 13. **Publish npm** — `npm publish`.
 14. **Commit non-DAR generated artifacts to `main`** — `[skip ci]` commit when `origin/main` is still the tag commit. The workflow fails if release execution changed `dars/`.
 
+The repository's `Immutable DAR deployment tags` ruleset allows each success tag to be created once and rejects later updates or deletion.
+
 ## Artifacts committed back to `main`
 
 When changed, the workflow commits:

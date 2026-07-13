@@ -94,7 +94,9 @@ dar-deploy/devnet/OpenCapTable-v34/v0.0.2
 dar-deploy/mainnet/OpenCapTable-v34/v0.0.2
 ```
 
-The latest DevNet tag is the candidate anchor. If the current DAR differs, its version must be exactly one patch higher; with no deployment evidence, the candidate is `0.0.1`. Before the first DevNet tag for a package line, the highest nonempty legacy `networks` marker is used as the migration anchor. Mainnet requires the exact same-version DevNet tag and locked DAR hash.
+The latest DevNet tag is the only candidate anchor. If the current DAR differs, its version must be exactly one patch higher; with no DevNet tag, the candidate is `0.0.1`. Legacy `networks` markers are retained as immutable history but are never used to choose a candidate. Mainnet requires the exact same-version DevNet tag and locked DAR hash.
+
+The `Immutable DAR deployment tags` repository ruleset permits creation of new `dar-deploy/**` tags but rejects updates and deletion of an existing deployment tag. The initial `OpenCapTable-v34` DevNet baseline is `dar-deploy/devnet/OpenCapTable-v34/v0.0.1`.
 
 ## Git LFS
 
@@ -110,6 +112,8 @@ DAR files are stored using Git LFS to keep the repository performant. The `.gita
 4. Commit the source, DAR, and `dars.lock` before releasing
 
 Parallel PRs may replace the same undeployed candidate slot. CI rejects changes to tagged, legacy network-marked, or other historical rows.
+
+Rerunning `npm run backup-dar` also restores the candidate backup from the fresh build when the committed DAR file is missing or corrupt but its lock entry is still correct.
 
 ## Troubleshooting
 
