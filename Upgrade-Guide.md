@@ -18,7 +18,7 @@ npm run upgrade-package -- --package OpenCapTable --type major
 
 The script resolves **`OpenCapTable`** to the versioned folder `OpenCapTable-vNN` (highest `NN`).
 
-**Minor version** (select or reuse the DevNet-anchored candidate in `OpenCapTable-v35/daml.yaml`):
+**Minor version** (patch bump in `OpenCapTable-v35/daml.yaml`):
 
 ```bash
 npm run upgrade-package -- --package OpenCapTable --type minor
@@ -34,10 +34,8 @@ npm run upgrade-package -- --package OpenCapTable --type minor
 
 **Minor**
 
-- `daml.yaml` uses the existing mutable candidate, or exactly one patch above the highest preferred version reported by the `intellect` and `5n` DevNet providers (`0.0.1` when absent from both)
+- `daml.yaml` patch version in the package folder
 - References to `OpenCapTable-v35-x.y.z` DAR strings updated where present
-
-Mainnet is not queried or used for this calculation. A DAR counts as already deployed only when every configured DevNet provider prefers its exact package ID and version. See [[DAR-Backup]] for provider divergence, compatibility, immutability, and pruning rules.
 
 ### Workflow
 

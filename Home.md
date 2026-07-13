@@ -273,7 +273,7 @@ grep -r "data OcfYourType" OpenCapTable-v35/daml/
 ### Major vs Minor Upgrades
 
 - **Major upgrade** (breaking change): Creates new package directory (e.g., `OpenCapTable-v34` → `OpenCapTable-v35`)
-- **Minor upgrade** (non-breaking): Reuses the mutable candidate until DevNet advances; a changed DAR is exactly one patch above the highest preferred DevNet version
+- **Minor upgrade** (non-breaking): Increments patch version (e.g., `0.0.1` → `0.0.2`)
 
 > **AI agents:** Never perform a major version upgrade without explicit instructions from the user.
 
@@ -303,11 +303,11 @@ Document human-facing release notes on the wiki [[Releases]] page using the nami
 
 ## DAR File Backup System
 
-The `dars/` tree preserves exact deployed DARs plus one mutable candidate per package line. Candidate versions are anchored only to the preferred packages reported by both DevNet providers: `0.0.1` when absent, otherwise one patch above the highest preferred DevNet version for changed bytes. A DAR is already deployed only when every configured provider prefers its exact package ID and version; Mainnet is not queried for version selection.
+DAR files uploaded to mainnet are backed up in `dars/` to preserve the exact bytes. DAML builds are only deterministic with the same compiler version.
 
 ```bash
-# Back up the current candidate before upload:
-npm run backup-dar -- --package OpenCapTable-vNN --version 0.0.2
+# After successful mainnet upload, backup the DAR:
+npm run backup-dar -- --package OpenCapTable-v35 --version 0.0.2 --network mainnet
 
 # Verify all backed-up DARs (also runs in CI):
 npm run verify-dars
