@@ -36,9 +36,9 @@ There is no `dars/README.md` in the repo — this wiki page and `dars.lock` are 
 
 ## Using the Backup System
 
-### After a Successful Upload
+### Before an Upload
 
-Back up the DAR file after uploading to mainnet:
+Build and back up the candidate in the PR before running the release workflow:
 
 ```bash
 npm run backup-dar -- --package OpenCapTable-v35 --version 0.0.2
@@ -48,7 +48,9 @@ This will:
 
 1. Copy the DAR from `.daml/dist/` to `dars/{package}/{version}/`
 2. Compute and store the SHA256 hash in `dars.lock`
-3. Fail if the DAR already exists (prevents accidental overwrites)
+3. Replace that exact version only when it is the expected undeployed candidate
+
+The release workflow does not create or refresh DAR backups. It uploads only when a fresh build is byte-identical to the committed candidate.
 
 ### Verifying DAR Integrity
 
@@ -61,7 +63,8 @@ npm run verify-dars
 ### CI Integration
 
 - **`check-dars.yml`** — runs on pushes that change `dars/**` (or the workflow file). Executes `npm run verify-dars` to ensure hashes match `dars.lock`.
-- **`release.yml`** — the package tag release workflow runs `npm run backup-dar` during build, then `npm run verify-dars` before publish; it commits updated `dars/` and `dars.lock` back to `main` when they change.
+- **`ci.yml`** — reads Git tags and committed files only. It verifies the candidate version and exact build-to-backup hash without querying Canton.
+- **`release.yml`** — uploads the already committed candidate and records annotated deployment tags after successful network uploads. It refuses to continue if release execution changes `dars/`.
 
 PRs that modify DAR files without a matching `dars.lock` update will fail verification.
 
@@ -84,6 +87,15 @@ The `dars.lock` file contains SHA256 hashes and metadata for all backed-up DARs:
 }
 ```
 
+The `networks` array is retained as legacy deployment history. New successful deployments are recorded by annotated Git tags:
+
+```text
+dar-deploy/devnet/OpenCapTable-v34/v0.0.2
+dar-deploy/mainnet/OpenCapTable-v34/v0.0.2
+```
+
+The latest DevNet tag is the candidate anchor. If the current DAR differs, its version must be exactly one patch higher; with no deployment evidence, the candidate is `0.0.1`. Before the first DevNet tag for a package line, the highest nonempty legacy `networks` marker is used as the migration anchor. Mainnet requires the exact same-version DevNet tag and locked DAR hash.
+
 ## Git LFS
 
 DAR files are stored using Git LFS to keep the repository performant. The `.gitattributes` file configures this automatically.
@@ -93,11 +105,11 @@ DAR files are stored using Git LFS to keep the repository performant. The `.gita
 **Never modify a DAR file directly.** If you need to deploy a new version:
 
 1. Update the DAML source code
-2. Bump the version in `daml.yaml`
-3. Build and upload the new version
-4. Back up the new DAR with `npm run backup-dar`
+2. Set `daml.yaml` to the shared candidate version: latest DevNet success tag plus one patch
+3. Build and back up the candidate with `npm run backup-dar`
+4. Commit the source, DAR, and `dars.lock` before releasing
 
-The CI will reject any PR that modifies existing DAR files without a corresponding version bump.
+Parallel PRs may replace the same undeployed candidate slot. CI rejects changes to tagged, legacy network-marked, or other historical rows.
 
 ## Troubleshooting
 
@@ -107,9 +119,9 @@ Canton’s default upload path **vets** new packages immediately. If the new DAR
 
 **Sketch of the escape hatch:** upload with **`--no-vet`**, then vet the new package id via **`POST /v2/package-vetting`** with operator force flags when your topology allows it. **Regenerate JS** (`npm run codegen`) after any `splice-amulet` data-dependency change so bundled imports match the built DAR. For CantonPayments and other multi-package lineages, follow the playbooks documented with **[`fairmint/daml`](https://github.com/fairmint/daml)**. In this repo, `npm run vet-package-allow-incompatible-upgrade` is a thin helper around forced vetting (see script header in `scripts/vet-package-allow-incompatible-upgrade.ts`).
 
-### "DAR already exists" error
+### "Deployed DAR is immutable" error
 
-If you see this error when running `backup-dar`, it means the DAR for that package/version already exists. This is intentional—we never overwrite backed-up DARs. If you need to deploy changes, bump the version number.
+The version is already recorded by a successful deployment tag or a legacy network marker. Use exactly one patch above the latest DevNet deployment instead of replacing it.
 
 ### "Hash mismatch" error in CI
 

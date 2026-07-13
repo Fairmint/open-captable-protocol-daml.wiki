@@ -17,7 +17,7 @@ OpenCapTable-v35-v0.0.1
 - **Push tag** matching `OpenCapTable-v*-v*` → runs `.github/workflows/release.yml`.
 - **Manual:** GitHub Actions → **Package Tag Release** → **Run workflow** → set `release_tag` (e.g. `OpenCapTable-v35-v0.0.1`).
 
-Concurrency is per tag; overlapping runs for the same tag are serialized.
+All OCP release runs share one package-level concurrency group, so different candidate versions cannot deploy concurrently.
 
 ## Toolchain (CI)
 
@@ -37,7 +37,7 @@ Matches `release.yml`:
 5. **Validate tag at `origin/main`** — release tag commit must equal current `origin/main` (refuses stale tags).
 6. **Build and validate:**
    - `npm run build`
-   - `npm run backup-dar -- --package <key> --version <version>`
+   - verify the tag-anchored DAR version policy and require the build to match the committed backup
    - `npm run lint`
    - `npm run format`
    - `npm run lint:daml`
@@ -45,19 +45,19 @@ Matches `release.yml`:
    - `npm run codegen`
    - `npm run verify-package`
    - `npm run test`
-7. **Upload DAR** — devnet, then mainnet (`npm run upload-dar`).
-8. **Detect factory state** — `scripts/detect-factory-need.ts` (reads `generated/ocp-factory-contract-id.json`).
-9. **Create missing factories** — `scripts/create-ocp-factory.ts` per network that lacks a factory for the current DAR package ID.
-10. **Verify DAR backups** — `npm run verify-dars`.
-11. **Prepare npm artifacts** — `npm run package:manifest`.
-12. **Publish npm** — `npm publish`.
-13. **Commit artifacts to `main`** — `[skip ci]` commit when `origin/main` is still the tag commit.
+7. **Upload DAR to DevNet** — skip only when the exact success tag already exists; after every configured provider succeeds, create `dar-deploy/devnet/<package>/v<version>`.
+8. **Upload DAR to Mainnet** — require the same-version DevNet tag and exact locked hash; after every provider succeeds, create `dar-deploy/mainnet/<package>/v<version>`.
+9. **Detect factory state** — `scripts/detect-factory-need.ts` (reads `generated/ocp-factory-contract-id.json`).
+10. **Create missing factories** — `scripts/create-ocp-factory.ts` per network that lacks a factory for the current DAR package ID.
+11. **Verify DAR backups** — `npm run verify-dars`.
+12. **Prepare npm artifacts** — `npm run package:manifest`.
+13. **Publish npm** — `npm publish`.
+14. **Commit non-DAR generated artifacts to `main`** — `[skip ci]` commit when `origin/main` is still the tag commit. The workflow fails if release execution changed `dars/`.
 
 ## Artifacts committed back to `main`
 
 When changed, the workflow commits:
 
-- `dars/` (and `dars.lock` via backup step)
 - `generated/ocp-factory-contract-id.json` (+ `.d.ts`)
 - `generated/npm-manifest.txt`
 - `package.json`
@@ -98,7 +98,7 @@ npx tsx scripts/parse-release-tag.ts OpenCapTable-v35-v0.0.1
 npm run build && npm run test
 ```
 
-After the workflow: confirm `dars/dars.lock`, any new `dars/` rows, and `generated/ocp-factory-contract-id.json` were committed when expected.
+Before the workflow, confirm the candidate DAR and `dars.lock` are committed. Afterward, confirm both deployment success tags and any expected `generated/ocp-factory-contract-id.json` update.
 
 ## Relationship to `publish.yml`
 
