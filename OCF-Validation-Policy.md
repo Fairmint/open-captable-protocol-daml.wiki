@@ -27,6 +27,22 @@ For example, the official issuance tutorial defines every value in `StockIssuanc
 
 A dangling legend ID is invalid or incomplete OCF data even though it passes the JSON Schema validator. OCP must not fabricate legend text to repair it: either no legend applies and the source issuance should contain `[]`, or a legend applies and the source package must include the real template object and legal text.
 
+## Applying the policy
+
+Validation should preserve the OCF data model, not merely reproduce the current capabilities of `utils/validate.mjs`.
+
+| Category | Expected treatment |
+| --- | --- |
+| Object and transaction references | Enforce resolution and the documented target type when OCF defines one object or transaction as referencing another. This includes stakeholders, stock classes, stock legends, stock plans, vesting terms, financing issuances, lifecycle source/result/balance securities, conversion targets, and vesting conditions. |
+| Transaction lifecycle | Enforce documented event-stack behavior, including source-security resolution, terminal retirement, partial-transaction balance securities, and the rule that later activity cannot target an inactive source ID. |
+| Schema shapes and formats | Enforce all representable schema requirements, including conditional variants, formats, `minItems`, and `uniqueItems`. Do not add array cardinality or uniqueness where neither the schema nor documented semantics requires it. |
+| Quantities and balances | Enforce core semantic integrity, such as preventing a transaction from consuming more of a security than exists. More elaborate historical reconstruction, economic scaling, or class/plan inference requires a specific OCF basis and must not be introduced merely because it seems financially reasonable. |
+| Vesting | Enforce the documented condition graph, referenced condition IDs, and quantity/schedule limits. Additional reachability, inheritance, or proportional-propagation algorithms require an explicit OCF basis. |
+| Dates and adjustments | Enforce dates, ranges, expiration, and ordering that OCF defines. When date-only data admits multiple interpretations, do not invent a Fairmint-specific winner or conflict rule without an OCF basis. |
+| Text and numeric fields | A generic helper is not sufficient justification. Non-empty or sign restrictions may be correct for identifiers, legal text, quantities, and other semantically constrained fields, but each rejection must follow from the field's schema or documented meaning. Optional free text must not be rejected merely by local style preference. |
+
+Some valid semantic checks are necessary consequences of multiple documented rules rather than a sentence copied verbatim from OCF. A pull request proposing such a check must show the derivation, demonstrate that there is no alternative schema-valid interpretation, and keep the implementation no stronger than that consequence. If the derivation depends on a Fairmint-specific accounting or legal assumption, seek clarification upstream instead of enforcing it in OCP.
+
 ## Review checklist
 
 Every new validation PR must:
@@ -36,6 +52,8 @@ Every new validation PR must:
 - include a positive boundary test and a negative test for that exact requirement;
 - avoid combining required schema validation with inferred consistency rules;
 - verify representative OCF payloads with the official validator when the rule is schema-based.
+
+For cross-object requirements, include a complete-package test where the reference resolves and a negative test where the same ID is dangling or resolves to the wrong documented type. For lifecycle requirements, test the smallest event chain that demonstrates the official rule. Keep schema-parity tests separate from second-order package-integrity tests so a failure identifies which validation layer rejected the data.
 
 For semantic requirements, tests should demonstrate the documented object graph or transaction lifecycle rather than claiming that JSON Schema itself rejects the payload. If a proposed failure can only be justified as a Fairmint-specific expectation or business rule, it is outside contract-validation scope.
 
