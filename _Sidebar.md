@@ -7,6 +7,7 @@
 * [OpenCapTable module](OpenCapTable-Module)
 * [Contract diagram](Contract-Diagram)
 * [Testing](Testing)
+* [OCF validation policy](OCF-Validation-Policy)
 * [Upgrade guide](Upgrade-Guide)
 * [DAR backup](DAR-Backup)
 

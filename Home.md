@@ -117,8 +117,9 @@ Write tight, concise, easy-to-read DAML code. **Fail fast** on invalid inputs. C
 
 ### Schema Alignment Rule (Critical)
 
-- **OCF JSON schema is the source of truth for data validity**.
-- Contract validators must not be stricter than schema unless an explicit ADR documents the stricter rule.
+- **The official OCF schema and explicit OCF protocol rules are the only sources of truth for data validity**.
+- Contract validators must not add Fairmint-specific, inferred, or ADR-authorized requirements beyond OCF.
+- See [[OCF-Validation-Policy]] for the evidence standard, cross-object reference rules, and review checklist.
 - For any schema/contract mismatch incident:
   1. Fix contract validation to match schema intent.
   2. Add regression tests for the exact offending field/value.
