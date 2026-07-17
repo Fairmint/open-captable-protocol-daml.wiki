@@ -3,7 +3,6 @@
 Use public repository evidence instead of a copied version table:
 
 - [GitHub releases and tags](https://github.com/Fairmint/open-captable-protocol-daml/releases)
-- [`CHANGELOG.md`](https://github.com/Fairmint/open-captable-protocol-daml/blob/main/CHANGELOG.md)
 - [`dars/dars.lock`](https://github.com/Fairmint/open-captable-protocol-daml/blob/main/dars/dars.lock)
 - immutable `dar-deploy/**` tags for network deployment evidence
 - [`package.json`](https://github.com/Fairmint/open-captable-protocol-daml/blob/main/package.json) for
